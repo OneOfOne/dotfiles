@@ -12,7 +12,7 @@ typeset -ga CMD=(
 	--dev-bind-try /dev/kfd /dev/kfd
 	--dev-bind-try /dev/tty /dev/tty
 
-	--uid "$UID" --gid "$GID"
+	--uid "${UID:-$(id -u)}" --gid "${GID:-$(id -g)}"
 
 	--clearenv
 )
@@ -86,7 +86,7 @@ add_blocked_path() {
 	if [[ -f "$p" || -L "$p" ]]; then
 		CMD+=(--ro-bind /dev/null "$p")
 	else
-		CMD+=(--perms 0700 --dir "$p")
+		CMD+=(--tmpfs "$p")
 	fi
 }
 
@@ -186,13 +186,14 @@ main() {
 
 		".cache"
 		".config"
+		".local/share"
+		".local/state"
 	)
 
 	local -a RO_PATHS_VARS=(
 		${(s.:.)${RO_PATHS:-}}
 		${(s.:.)${PATH:-}}
 
-		"/run/systemd/resolve"
 		"/etc/resolv.conf"
 
 		"/etc/ld.so.cache"
@@ -217,20 +218,23 @@ main() {
 
 		".rustup"
 		".cargo"
-
+		"Pictures/nyc.jpg"
 		".dotfiles"
 		".gitconfig"
 		".zshrc"
-
-		".ssh/github_known_hosts"
-		".ssh/github"
-		".ssh/github.pub"
-
-		"Pictures/nyc.jpg"
 	)
 
-	[[ -e "$HOME/.ssh/github_config" ]] && add_bind ".ssh/github_config" ".ssh/config"
+	if [[ -e "$HOME/.ssh/github_config" ]]; then
+		RO_PATHS_VARS+=(
+			".ssh/github_known_hosts"
+			".ssh/github"
+			".ssh/github.pub"
+		)
+		add_bind ".ssh/github_config" ".ssh/config"
+	fi
 	[[ -d "/opt/rocm" ]] && RO_PATHS_VARS+=("/opt/rocm")
+
+	[[ -e "$HOME/Pictures/nyc.jpg" ]] && RO_PATHS_VARS+=("Pictures/nyc.jpg")
 
 	local -a RW_PATHS_VARS=(
 		"$TARGET"

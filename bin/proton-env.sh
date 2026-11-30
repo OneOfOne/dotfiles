@@ -12,13 +12,13 @@ export PROTON_UPSCALER_UPGRADE=1
 # export PROTON_XESS_UPGRADE=1
 # export DXIL_SPIRV_CONFIG=wmma_rdna3_workaround
 
-# export PROTON_FSR4_UPGRADE=1
-# export PROTON_MLFG_UPGRADE=1
-# export FSR4_WATERMARK=1
+export PROTON_FSR4_UPGRADE=1
+export PROTON_MLFG_UPGRADE=1
+export FSR4_WATERMARK=1
 
 export LSFGVK_PROFILE=Default
+export PROTON_HUD=0
+# export PROTON_LOG=1
 
-export PROTON_HUD=1
-
-#exec mangohud "$@"
-exec "$@"
+exec mangohud "$@"
+# exec gamescope -W 2560 -H 1440 -w 2560 -h 1440 --force-grab-cursor --mangoapp --adaptive-sync -- "$@"

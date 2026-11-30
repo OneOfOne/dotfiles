@@ -95,13 +95,13 @@ modelPresets:
     defaultThinkingLevel: auto
 disabledExtensions: []
 modelRoles:
-  advisor: rusting/Inkling-2-Mini-UD-Q4_K_XL:off
-  plan: rusting/Inkling-2-Mini-UD-Q4_K_XL:medium
+  advisor: anthropic/claude-haiku-5-5
+  plan: anthropic/claude-opus-5-5
   judge: llamacpp-judge/ggml-org/Laya-GGUF:Q8_0
-  memory: rusting/Inkling-2-Mini-UD-Q4_K_XL:off
-  default: rusting/Inkling-2-Mini-UD-Q4_K_XL:low
-  tiny: rusting/Inkling-2-Mini-UD-Q4_K_XL:minimal
-  commit: rusting/Inkling-2-Mini-UD-Q4_K_XL:minimal
+  memory: anthropic/claude-haiku-5-5
+  default: anthropic/claude-sonnet-5-5
+  tiny: anthropic/claude-haiku-5-5
+  commit: anthropic/claude-haiku-5-5
   web: web/google
 tools:
   approvalMode: yolo
