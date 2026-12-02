@@ -1,7 +1,6 @@
 .config/Code/
 .config/coc/
-.env.d/05-work.zsh
-.env.d/99-work.zsh
+.env.d/99-*.zsh
 node_modules/
 yarn.lock
 pnpm-lock.yaml

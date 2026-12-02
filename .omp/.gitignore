@@ -8,6 +8,7 @@ agent/last-changelog-version
 puppeteer/
 memories/
 session/
+debug/
 cache/
 logs/
 plans/

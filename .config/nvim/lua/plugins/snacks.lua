@@ -10,6 +10,13 @@ return {
 				end,
 				desc = 'buffer switcher',
 			},
+			{
+				'<leader>sg',
+				function()
+					Snacks.picker.grep({ cwd = vim.fn.expand('%:p:h') })
+				end,
+				desc = 'Grep (Current Buffer Dir)',
+			},
 		},
 		---@type snacks.Config
 		opts = {

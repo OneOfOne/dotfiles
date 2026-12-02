@@ -26,8 +26,8 @@ providers:
         baseUrl: http://127.0.0.1:10600/v1
         models:
             - contextWindow: 8192
-              id: ggml-org/Laya-GGUF:Q8_0
-              name: ggml-org/Laya-GGUF:Q8_0
+              id: Clef-Flash
+              name: Clef-Flash
               input: [text]
     llamacpp-embbed:
         api: openai-responses

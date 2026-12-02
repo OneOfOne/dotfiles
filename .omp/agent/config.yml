@@ -73,13 +73,13 @@ modelPresets:
     defaultThinkingLevel: auto
   local:
     modelRoles:
-      advisor: llama.cpp/Qwen3.8-27B-OMP:medium
-      plan: llama.cpp/Qwen3.8-27B-OMP:xhigh
-      judge: llamacpp-judge/ggml-org/Laya-GGUF:Q8_0
-      memory: llama.cpp/bartowski/Spark-X2.6-4B-GGUF:Q4_K_M:high
-      default: llama.cpp/Qwen3.8-27B-OMP:medium
-      tiny: llama.cpp/bartowski/Spark-X2.6-4B-GGUF:Q4_K_M
-      commit: llama.cpp/bartowski/Spark-X2.6-4B-GGUF:Q4_K_M
+      advisor: llama.cpp/Inkling-2-Mini:medium
+      plan: llama.cpp/Inkling-2-Mini:high
+      judge: llamacpp-judge/Clef-Flash
+      memory: llama.cpp/Inkling-2-Mini:low
+      default: llama.cpp/Inkling-2-Mini:medium
+      tiny: llama.cpp/Inkling-2-Mini:low
+      commit: llama.cpp/Inkling-2-Mini:low
       web: web/google
     defaultThinkingLevel: auto
   rusting:
@@ -95,13 +95,13 @@ modelPresets:
     defaultThinkingLevel: auto
 disabledExtensions: []
 modelRoles:
-  advisor: anthropic/claude-haiku-5-5
-  plan: anthropic/claude-opus-5-5
-  judge: llamacpp-judge/ggml-org/Laya-GGUF:Q8_0
-  memory: anthropic/claude-haiku-5-5
-  default: anthropic/claude-sonnet-5-5
-  tiny: anthropic/claude-haiku-5-5
-  commit: anthropic/claude-haiku-5-5
+  advisor: llama.cpp/Inkling-2-Mini:medium
+  plan: llama.cpp/Inkling-2-Mini:high
+  judge: llamacpp-judge/Clef-Flash
+  memory: llama.cpp/Inkling-2-Mini:low
+  default: llama.cpp/Inkling-2-Mini:medium
+  tiny: llama.cpp/Inkling-2-Mini:low
+  commit: llama.cpp/Inkling-2-Mini:low
   web: web/google
 tools:
   approvalMode: yolo

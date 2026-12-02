@@ -5,26 +5,26 @@ pushd ~/code/RustingStrata
 # BASE=~/.cache/huggingface/hub/models--unsloth--Qwen3.8-Flash-Next-GGUF
 BASE="$HOME/.cache/huggingface/hub"
 # MN="models--unsloth--Inkling-2-Mini-GGUF"
-# MN="models--unsloth--Qwen3.8-27B-GGUF"
-# M="$(find "$BASE/$MN/snapshots" -name '*.gguf' -printf "%T+ %p\n" | sort -n | tail -1 | cut -d ' ' -f 2)"
+MN="models--ukisai--Swift-1.5-Qwen3.8-Flash-Next-GGUF"
+M="$(find "$BASE/$MN/snapshots" -name '*.gguf' -printf "%T+ %p\n" | sort -n | tail -1 | cut -d ' ' -f 2)"
 # LORA="$BASE/$MN/Qwen3.8-27B-think-pi-adapted-lora-F16.gguf"
-# DM="$BASE/models--nokeepai--Inkling-2-Mini-Unbound-GGUF/Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf"
-# DM="$BASE/$MN/Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf"
-CTX="$((256 * 1024))"
+DM="$BASE/models--nokeepai--Inkling-2-Mini-Unbound-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf"
+DM="$BASE/models--agentionai--Qwen3.8-Flash-Next-MTP-Q8_0-GGUF/snapshots/a6f229cc2db7bee33fb1c1bbd5b646fc6c74a0ae/Qwen3.8-Flash-Next-MTP-Q8_0.gguf"
+CTX="$((128 * 1024))"
 
-# git pull && RUSTFLAGS="-Awarnings -C target-cpu=native" cargo build --release
-#
-# ./target/release/rustingstrata calibrate --model $M --backend vulkan --gpu \
-# 	--kv q8 --ctx $CTX $@
+git pull && RUSTFLAGS="-Awarnings -C target-cpu=native" cargo build --release
+##
+#./target/release/rustingstrata calibrate --model $M --backend vulkan --gpu \
+#	--kv q8 --ctx $CTX $@
 
 # ./target/release/rustingstrata bench --model $M --backend vulkan --gpu --vram-margin 716 \
 # 	--temp 1 --top-k 0 --top-p 1 --chunk 512 --kv f16 --ctx $CTX \
 # 	--mtp 0 --spec-type ngram-mod $@
 
 export RW_PATHS=".cache/huggingface:.cache/rusting_strata"
-bwrapper ./target/release/rustingstrata serve --addr 0.0.0.0:10601 --backend vulkan --gpu --vram-margin 716 \
-	--max-tokens 65536 --ctx $CTX --kv q8 --auto-unload 600 \
+bwrapper ./target/release/rustingstrata serve --addr 0.0.0.0:10601 --backend vulkan --gpu --vram-margin 716 --auto-unload 600 \
+	--max-tokens 65536 --ctx $CTX --kv q8 \
 	--temp 1 --top-k 0 --top-p 1 --chunk 1024 \
-	--mtp 4 --spec-type ngram-mod --spec-draft-n-max 2 $@
+	--mtp 4 --spec-type ngram-mod --spec-draft-n-max 3 $@
 
 popd
