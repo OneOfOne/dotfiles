@@ -1,119 +1,143 @@
 autolearn:
-  autoContinue: true
-  enabled: true
+    autoContinue: true
+    enabled: true
 defaultThinkingLevel: auto
 lsp:
-  diagnosticsOnEdit: false
-  formatOnWrite: true
+    diagnosticsOnEdit: false
+    formatOnWrite: true
 memory:
-  backend: mnemopi
+    backend: mnemopi
 mnemopi:
-  scoping: per-project-tagged
-  dbPath: .omp/memory/mnemopi.db
-  enhancedRecall: true
-  proactiveLinking: true
+    scoping: per-project-tagged
+    dbPath: .omp/memory/mnemopi.db
+    enhancedRecall: true
+    proactiveLinking: true
 setupVersion: 3
 task:
-  enableLsp: false
-  maxConcurrency: 2
+    enableLsp: false
+    maxConcurrency: 1
 hideThinkingBlock: true
 mcp:
-  notifications: true
+    notifications: true
 contextPromotion:
-  enabled: true
+    enabled: true
 providers:
-  tinyModelDevice: auto
-  webSearchTimeoutSeconds: 60
-  webKeyless: true
-  fetch: native
+    tinyModelDevice: auto
+    webSearchTimeoutSeconds: 60
+    webKeyless: true
+    fetch: native
 treeFilterMode: default
 browser:
-  headless: false
+    headless: false
+    screenshotDir: /tmp/ss
 retry:
-  fallbackChains:
-    web:
-      - web/duckduckgo
-      - web/google
+    fallbackChains:
+        web:
+            - web/duckduckgo
+            - web/google
 autoResume: true
 update:
-  auto: false
+    auto: false
 personality: none
 advisor:
-  enabled: false
+    enabled: false
 prewalk:
-  auto: suggest
+    auto: suggest
 startup:
-  changelogMode: hidden
-  checkUpdate: false
+    changelogMode: hidden
+    checkUpdate: false
+    quiet: true
 edit:
-  mode: hashline
+    mode: hashline
+    autoRepair:
+        enabled: true
 bash:
-  gitGuard: true
-  allowCompoundCommands: true
+    gitGuard: true
+    allowCompoundCommands: false
+    direnv: auto
 astGrep:
-  enabled: true
+    enabled: true
 ida:
-  enabled: false
+    enabled: false
 dev:
-  autoqa: false
+    autoqa: false
 plan:
-  defaultOnStartup: true
-  autosave: true
+    defaultOnStartup: true
+    autosave: true
 modelPresets:
-  claude:
-    modelRoles:
-      advisor: anthropic/claude-haiku-5-5
-      plan: anthropic/claude-opus-5-5
-      judge: llamacpp-judge/ggml-org/Laya-GGUF:Q8_0
-      memory: anthropic/claude-haiku-5-5
-      default: anthropic/claude-sonnet-5-5
-      tiny: anthropic/claude-haiku-5-5
-      commit: anthropic/claude-haiku-5-5
-      web: web/google
-    defaultThinkingLevel: auto
-  local:
-    modelRoles:
-      advisor: llama.cpp/Inkling-2-Mini:medium
-      plan: llama.cpp/Inkling-2-Mini:high
-      judge: llamacpp-judge/Clef-Flash
-      memory: llama.cpp/Inkling-2-Mini:low
-      default: llama.cpp/Inkling-2-Mini:medium
-      tiny: llama.cpp/Inkling-2-Mini:low
-      commit: llama.cpp/Inkling-2-Mini:low
-      web: web/google
-    defaultThinkingLevel: auto
-  rusting:
-    modelRoles:
-      advisor: rusting/Inkling-2-Mini-UD-Q4_K_XL:off
-      plan: rusting/Inkling-2-Mini-UD-Q4_K_XL:medium
-      judge: llamacpp-judge/ggml-org/Laya-GGUF:Q8_0
-      memory: rusting/Inkling-2-Mini-UD-Q4_K_XL:off
-      default: rusting/Inkling-2-Mini-UD-Q4_K_XL:low
-      tiny: rusting/Inkling-2-Mini-UD-Q4_K_XL:minimal
-      commit: rusting/Inkling-2-Mini-UD-Q4_K_XL:minimal
-      web: web/google
-    defaultThinkingLevel: auto
+    claude:
+        modelRoles:
+            advisor: anthropic/claude-haiku-5-5
+            plan: anthropic/claude-opus-5-5
+            judge: llamacpp-judge/Clef-Flash
+            memory: anthropic/claude-haiku-5-5
+            default: anthropic/claude-sonnet-5-5
+            tiny: anthropic/claude-haiku-5-5
+            commit: anthropic/claude-haiku-5-5
+            web: web/google
+        defaultThinkingLevel: auto
+    rusting:
+        modelRoles:
+            advisor: rusting/Qwen4-35B-A3B-Q8_0:high
+            plan: rusting/Qwen4-35B-A3B-Q8_0:high
+            judge: local/lfm2.5-350m
+            memory: rusting/Qwen4-35B-A3B-Q8_0:low
+            default: rusting/Qwen4-35B-A3B-Q8_0:high
+            tiny: rusting/Qwen4-35B-A3B-Q8_0:low
+            commit: rusting/Qwen4-35B-A3B-Q8_0:low
+            web: web/google
+        defaultThinkingLevel: auto
 disabledExtensions: []
 modelRoles:
-  advisor: llama.cpp/Inkling-2-Mini:medium
-  plan: llama.cpp/Inkling-2-Mini:high
-  judge: llamacpp-judge/Clef-Flash
-  memory: llama.cpp/Inkling-2-Mini:low
-  default: llama.cpp/Inkling-2-Mini:medium
-  tiny: llama.cpp/Inkling-2-Mini:low
-  commit: llama.cpp/Inkling-2-Mini:low
-  web: web/google
+    advisor: anthropic/claude-haiku-5-5
+    plan: anthropic/claude-opus-5-5
+    judge: llamacpp-judge/Clef-Flash
+    memory: anthropic/claude-haiku-5-5
+    default: anthropic/claude-sonnet-5-5
+    tiny: anthropic/claude-haiku-5-5
+    commit: anthropic/claude-haiku-5-5
+    web: web/google
 tools:
-  approvalMode: yolo
+    approvalMode: yolo
+    restrictedFolders:
+        - /usr
+        - /etc
+        - /games
+        - /nas
 composer:
-  tokenRate: true
+    tokenRate: true
 compaction:
-  experimentalContextManagement: true
+    experimentalContextManagement: true
+    handoffSaveToDisk: true
 eval:
-  autoBackground:
-    enabled: true
+    autoBackground:
+        enabled: true
 statusLine:
-  separator: powerline
-  transparent: true
+    separator: powerline
+    transparent: true
 terminal:
-  showProgress: true
+    showProgress: true
+toolInterceptor:
+    enabled: true
+error:
+    notify: on
+magicKeywords:
+    enabled: false
+session:
+    worktreeScope: directory
+bashInterceptor:
+    enabled: true
+shellMinimizer:
+    sourceOutlineLevel: aggressive
+debug:
+    enabled: false
+speechgen:
+    enabled: false
+tui:
+    screen: fullscreen
+    textSizing: true
+    tight: false
+display:
+    shimmer: kitt
+    subagentLivePreview: true
+    showTokenUsage: true

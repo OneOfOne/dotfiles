@@ -421,9 +421,11 @@ wmclasscomplete=true
 wmclassmatch=1
 
 [5d7f008d-4926-4041-8c4d-2defb317dc2b]
-Description=WoW Wayland
+Description=GTA IV
 decorationpolicy=none
 decorationpolicyrule=2
+size=2560,1440
+sizerule=2
 wmclass=\ssteam_app_default
 wmclasscomplete=true
 wmclassmatch=1
