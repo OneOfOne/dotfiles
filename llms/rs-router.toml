@@ -1,0 +1,25 @@
+addr = "0.0.0.0:10601"
+
+backend = "vulkan"
+gpu = true
+pin = true
+vram-margin = 1024
+
+
+kv = "q8"
+max-tokens = 65536
+ctx = 65536
+# chunk = "dynamic"
+
+default-model = "Qwen4-35B-A3B-Unbound"
+
+[Qwen4-35B-A3B-Unbound]
+ctx = 262144
+model = "nokeepai/Qwen4-35B-A3B-Unbound-GGUF:Q6_K"
+# chunk = 1024
+# mtp = 2
+# short = 32
+# threads = 14
+temp = 0.85
+top-k = 20
+top-p = 0.95

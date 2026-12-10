@@ -69,7 +69,6 @@ modelPresets:
         modelRoles:
             advisor: anthropic/claude-haiku-5-5
             plan: anthropic/claude-opus-5-5
-            judge: llamacpp-judge/Clef-Flash
             memory: anthropic/claude-haiku-5-5
             default: anthropic/claude-sonnet-5-5
             tiny: anthropic/claude-haiku-5-5
@@ -78,20 +77,18 @@ modelPresets:
         defaultThinkingLevel: auto
     rusting:
         modelRoles:
-            advisor: rusting/Qwen4-35B-A3B-Q8_0:high
-            plan: rusting/Qwen4-35B-A3B-Q8_0:high
-            judge: local/lfm2.5-350m
-            memory: rusting/Qwen4-35B-A3B-Q8_0:low
-            default: rusting/Qwen4-35B-A3B-Q8_0:high
-            tiny: rusting/Qwen4-35B-A3B-Q8_0:low
-            commit: rusting/Qwen4-35B-A3B-Q8_0:low
+            advisor: rusting/Qwen4-35B-A3B-Unbound-Q6_K:high
+            plan: rusting/Qwen4-35B-A3B-Unbound-Q6_K:xhigh
+            memory: rusting/Qwen4-35B-A3B-Unbound-Q6_K:low
+            default: rusting/Qwen4-35B-A3B-Unbound-Q6_K:high
+            tiny: rusting/Qwen4-35B-A3B-Unbound-Q6_K:low
+            commit: rusting/Qwen4-35B-A3B-Unbound-Q6_K:low
             web: web/google
         defaultThinkingLevel: auto
 disabledExtensions: []
 modelRoles:
     advisor: anthropic/claude-haiku-5-5
     plan: anthropic/claude-opus-5-5
-    judge: llamacpp-judge/Clef-Flash
     memory: anthropic/claude-haiku-5-5
     default: anthropic/claude-sonnet-5-5
     tiny: anthropic/claude-haiku-5-5
