@@ -271,6 +271,11 @@ main() {
 		RO_PATHS_VARS+=("$(go env GOBIN 2>/dev/null || true)")
 	fi
 
+	if ((${+commands[opencode]})); then
+		RW_PATHS_VARS+=(".local/share/opencode" ".local/state/opencode")
+		RO_PATHS_VARS+=(".config/opencode")
+	fi
+
 	for value in "${ENV_VARS[@]}"; do
 		add_env "$value"
 	done

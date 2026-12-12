@@ -1,0 +1,9 @@
+{
+	"recent": [
+		{ "providerID": "llama.cpp", "modelID": "Qwen4-35B-A3B-Unbound-Q6_K" },
+		{ "providerID": "llama.cpp", "modelID": "Qwen4-35B-A3B-Unbound" },
+		{ "providerID": "github-copilot", "modelID": "gpt-5.3-codex" }
+	],
+	"favorite": [],
+	"speed": {}
+}

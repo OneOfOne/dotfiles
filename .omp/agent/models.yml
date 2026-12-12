@@ -11,8 +11,8 @@ providers:
             efforts: [off, low, high, xhigh]
             defaultLevel: high
         models:
-            - id: Qwen4-35B-A3B-Unbound-Q6_K
-              name: Qwen4-35B-A3B-Unbound-Q6_K
+            - id: Qwen4-35B-A3B-Unbound
+              name: Qwen4-35B-A3B-Unbound
               contextWindow: 256144
               maxTokens: 131072
     llama.cpp:

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://opencode.ai/v2/cli.json",
+	"tabs": {
+		"mode": "off"
+	},
+	"session": {
+		"new_location": "launch"
+	},
+	"debug": {
+		"devtools": true
+	},
+	"experimental": {
+		"client-mcp": true,
+		"rich_media": true
+	}
+}

@@ -1,0 +1,6 @@
+data/
+cache/
+state/opencode/latest
+state/opencode/locks
+state/opencode/pty
+state/opencode/prompt-history.jsonl

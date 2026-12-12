@@ -9,27 +9,31 @@ local MN="models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF"
 local M="$(find "$BASE/$MN/snapshots" -name '*01-*.gguf' -printf "%T+ %p\n" | sort | tail -n1 | cut -d ' ' -f 2)"
 #local PLE="$(find "$BASE/$MN" -name '*00002-of-00002.gguf' -printf "%T+ %p\n" | sort -n | sort | head -n1 | cut -d ' ' -f 2)"
 local PLE="$(find "$BASE/$MN" -name '*engram*.gguf_file' -printf "%T+ %p\n" | sort | head -n1 | cut -d ' ' -f 2)"
+local DM="$(find "$BASE/$MN" -name 'dflash*.gguf' -printf "%T+ %p\n" | sort | head -n1 | cut -d ' ' -f 2)"
 local -a SPEC_TYPES=("--spec-type" "suffix,ngram-cache,ngram-k4v")
 
 CTX="$((256 * 1024))"
 
-# git pull && cargo build --release
+git pull && cargo build --release
 
 if [[ "${1:-}" == "calibrate" ]]; then
 	shift
 
 	./target/release/rustingstrata calibrate --model $M --ple $PLE --ctx $CTX --backend vulkan --gpu \
-		--kv q8 \
+		--k f16 --v q8 \
 		--pp 8192 --chunk-values 1024,2048,4096 --samples 64 \
-		--pretty --task coding --minutes 30 $@
+		--pretty --task coding --minutes 60 $@
+	exit
 fi
 
 export RW_PATHS=".cache/huggingface:.cache/rusting_strata"
-export ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_MLOCK_EXPERTS=1:STRATA_MAP_EXPERTS=1"
-bwrapper ./target/release/rustingstrata serve --addr 0.0.0.0:10601 --auto-unload 600 \
-	--backend vulkan --gpu --cache-ram "$((16 * 1024))" --pin \
-	--max-tokens 65536 --ctx $CTX --kv q8 \
-	--temp 1.0 --top-k 20 --top-p 0.95 \
-	--mmproj none --model $M --ple $PLE $@
+export ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_MAP_EXPERTS=1"
+# bwrapper ./target/release/rustingstrata serve --addr 0.0.0.0:10601 --auto-unload 600 \
+# 	--backend vulkan --gpu --cache-ram "$((16 * 1024))" --pin \
+# 	--max-tokens 65536 --ctx $CTX --kv q8 \
+# 	--temp 1 --top-k 20 --top-p 0.95 \
+# 	--mmproj none --model $M --ple $PLE $@
+#--temp 1 --think-temp 0.85 --answer-temp 0.75 --top-k 20 --top-p 0.95 \
 
+bwrapper ./target/release/rustingstrata serve --router ~/.dotfiles/llms/rs-router.toml
 popd

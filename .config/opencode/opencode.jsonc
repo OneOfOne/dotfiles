@@ -1,0 +1,112 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+
+	"formatter": {
+		"prettier": {
+			"disabled": true
+		}
+	},
+
+	"permissions": [
+		{ "action": "doom_loop", "resource": "*", "effect": "ask" },
+		{ "action": "external_directory", "resource": "*", "effect": "ask" },
+		{ "action": "shell", "resource": "*", "effect": "allow" },
+
+		{ "action": "shell", "resource": "python*", "effect": "ask" },
+		{ "action": "shell", "resource": "pip*", "effect": "ask" },
+		{ "action": "shell", "resource": "uv*", "effect": "ask" },
+		{ "action": "shell", "resource": "node*", "effect": "ask" },
+		{ "action": "shell", "resource": "npx*", "effect": "ask" },
+		{ "action": "shell", "resource": "bun*", "effect": "ask" },
+
+		{ "action": "shell", "resource": "rm*", "effect": "ask" },
+		{ "action": "shell", "resource": "find*-delete*", "effect": "ask" },
+
+		{ "action": "shell", "resource": "chown *", "effect": "deny" },
+		{ "action": "shell", "resource": "sudo *", "effect": "deny" },
+
+		{ "action": "shell", "resource": "curl *", "effect": "deny" },
+		{ "action": "shell", "resource": "wget *", "effect": "deny" },
+		{ "action": "shell", "resource": "git push*", "effect": "deny" },
+		{ "action": "shell", "resource": "git reset*", "effect": "deny" },
+		{ "action": "shell", "resource": "git clean*", "effect": "deny" },
+		{ "action": "shell", "resource": "git restore*", "effect": "deny" }
+	],
+
+	"default_agent": "plan",
+	"agents": {
+		"plan": {
+			"model": "llama.cpp/Qwen4-35B-A3B-Unbound-Q6_K#xhigh"
+		},
+		"build": {
+			"model": "llama.cpp/Qwen4-35B-A3B-Unbound-Q6_K#low"
+		},
+		"explore": {
+			"model": "llama.cpp/Qwen4-35B-A3B-Unbound-Q6_K#none"
+		},
+		"reviewer": {
+			"description": "Reviews code changes without editing files",
+			"mode": "primary",
+			"model": "llama.cpp/Qwen4-35B-A3B-Unbound-Q6_K#high",
+			"system": "Report bugs, security flaws, and missing tests in severity order.",
+			"permissions": [{ "action": "edit", "resource": "*", "effect": "deny" }]
+		}
+	},
+	"commands": {
+		"review": {
+			"description": "Review current changes with high reasoning",
+			"agent": "reviewer",
+			"model": "llama.cpp/Qwen4-35B-A3B-Unbound-Q6_K#high",
+			"template": "Review $ARGUMENTS."
+		}
+	},
+
+	"providers": {
+		"llama.cpp": {
+			"package": "@ai-sdk/openai-compatible",
+			"name": "Rusting",
+			"settings": {
+				"baseURL": "http://127.0.0.1:10601/v1",
+				"apiKey": "x"
+			},
+			"models": {
+				"Qwen4-35B-A3B-Unbound-Q6_K": {
+					"name": "Qwen4-35B-A3B-Unbound-Q6_K",
+					"limit": {
+						"context": 262144,
+						"output": 32768
+					},
+					"body": {
+						"reasoning_effort": "low"
+					},
+					"variants": [
+						{
+							"id": "none",
+							"body": {
+								"reasoning_effort": "none"
+							}
+						},
+						{
+							"id": "low",
+							"body": {
+								"reasoning_effort": "low"
+							}
+						},
+						{
+							"id": "high",
+							"body": {
+								"reasoning_effort": "high"
+							}
+						},
+						{
+							"id": "xhigh",
+							"body": {
+								"reasoning_effort": "xhigh"
+							}
+						}
+					]
+				}
+			}
+		}
+	}
+}

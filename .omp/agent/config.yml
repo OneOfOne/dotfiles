@@ -48,12 +48,12 @@ startup:
     checkUpdate: false
     quiet: true
 edit:
-    mode: hashline
+    mode: replace
     autoRepair:
         enabled: true
 bash:
-    gitGuard: true
-    allowCompoundCommands: false
+    gitGuard: false
+    allowCompoundCommands: true
     direnv: auto
 astGrep:
     enabled: true
@@ -77,12 +77,12 @@ modelPresets:
         defaultThinkingLevel: auto
     rusting:
         modelRoles:
-            advisor: rusting/Qwen4-35B-A3B-Unbound-Q6_K:high
-            plan: rusting/Qwen4-35B-A3B-Unbound-Q6_K:xhigh
-            memory: rusting/Qwen4-35B-A3B-Unbound-Q6_K:low
-            default: rusting/Qwen4-35B-A3B-Unbound-Q6_K:high
-            tiny: rusting/Qwen4-35B-A3B-Unbound-Q6_K:low
-            commit: rusting/Qwen4-35B-A3B-Unbound-Q6_K:low
+            advisor: rusting/Qwen4-35B-A3B-Unbound:high
+            plan: rusting/Qwen4-35B-A3B-Unbound:high
+            memory: rusting/Qwen4-35B-A3B-Unbound:off
+            default: rusting/Qwen4-35B-A3B-Unbound:low
+            tiny: rusting/Qwen4-35B-A3B-Unbound:off
+            commit: rusting/Qwen4-35B-A3B-Unbound:off
             web: web/google
         defaultThinkingLevel: auto
 disabledExtensions: []
@@ -103,11 +103,25 @@ tools:
         - /nas
 composer:
     tokenRate: true
+    predictions: false
 compaction:
     experimentalContextManagement: true
     handoffSaveToDisk: true
+    methodOrder:
+        - remote
+        - handoff
+        - spotlight
+        - shake
+        - smolscan
+        - soft
+    idleMethodOrder:
+        - spotlight
+        - shake
+        - snapcompact
 eval:
     autoBackground:
+        enabled: true
+    tools:
         enabled: true
 statusLine:
     separator: powerline
@@ -123,7 +137,7 @@ magicKeywords:
 session:
     worktreeScope: directory
 bashInterceptor:
-    enabled: true
+    enabled: false
 shellMinimizer:
     sourceOutlineLevel: aggressive
 debug:
@@ -138,3 +152,12 @@ display:
     shimmer: kitt
     subagentLivePreview: true
     showTokenUsage: true
+worktree:
+    clone: false
+claudeResets:
+    autoRedeem5h: no
+checkpoint:
+    enabled: true
+spelling:
+    autocomplete: off
+followUpMode: one-at-a-time
