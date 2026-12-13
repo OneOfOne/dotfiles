@@ -5,6 +5,7 @@ defaultThinkingLevel: auto
 lsp:
     diagnosticsOnEdit: false
     formatOnWrite: true
+    localBinaries: false
 memory:
     backend: mnemopi
 mnemopi:
@@ -12,6 +13,8 @@ mnemopi:
     dbPath: .omp/memory/mnemopi.db
     enhancedRecall: true
     proactiveLinking: true
+    polyphonicRecall: true
+    llmMode: none
 setupVersion: 3
 task:
     enableLsp: false
@@ -38,7 +41,7 @@ retry:
 autoResume: true
 update:
     auto: false
-personality: none
+personality: pragmatic
 advisor:
     enabled: false
 prewalk:
@@ -87,12 +90,12 @@ modelPresets:
         defaultThinkingLevel: auto
 disabledExtensions: []
 modelRoles:
-    advisor: anthropic/claude-haiku-5-5
-    plan: anthropic/claude-opus-5-5
-    memory: anthropic/claude-haiku-5-5
-    default: anthropic/claude-sonnet-5-5
-    tiny: anthropic/claude-haiku-5-5
-    commit: anthropic/claude-haiku-5-5
+    advisor: rusting/Qwen4-35B-A3B-Unbound:high
+    plan: rusting/Qwen4-35B-A3B-Unbound:high
+    memory: rusting/Qwen4-35B-A3B-Unbound:off
+    default: rusting/Qwen4-35B-A3B-Unbound:low
+    tiny: rusting/Qwen4-35B-A3B-Unbound:off
+    commit: rusting/Qwen4-35B-A3B-Unbound:off
     web: web/google
 tools:
     approvalMode: yolo
@@ -101,6 +104,7 @@ tools:
         - /etc
         - /games
         - /nas
+    commandNotices: true
 composer:
     tokenRate: true
     predictions: false
@@ -110,14 +114,16 @@ compaction:
     methodOrder:
         - remote
         - handoff
-        - spotlight
         - shake
-        - smolscan
-        - soft
     idleMethodOrder:
-        - spotlight
+        - remote
+        - handoff
         - shake
-        - snapcompact
+    thresholdPercent: 80
+    enabled: true
+    idleEnabled: false
+    dropUseless: true
+    supersedeReads: true
 eval:
     autoBackground:
         enabled: true
@@ -137,7 +143,7 @@ magicKeywords:
 session:
     worktreeScope: directory
 bashInterceptor:
-    enabled: false
+    enabled: true
 shellMinimizer:
     sourceOutlineLevel: aggressive
 debug:
@@ -152,6 +158,7 @@ display:
     shimmer: kitt
     subagentLivePreview: true
     showTokenUsage: true
+    showTurnTime: true
 worktree:
     clone: false
 claudeResets:
@@ -161,3 +168,17 @@ checkpoint:
 spelling:
     autocomplete: off
 followUpMode: one-at-a-time
+includeModelInPrompt: false
+inlineToolDescriptors: on
+includeWorkspaceTree: false
+provider:
+    appendOnlyContext: on
+launch:
+    enabled: true
+skillful: false
+power:
+    sleepPrevention: off
+features:
+    unexpectedStopDetection: smart
+read:
+    renderMarkdown: true

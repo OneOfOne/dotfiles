@@ -55,7 +55,6 @@
 
 [commit]
 	gpgsign = true
-	template = .git/gitmessage
 
 [alias]
 	ll = log --stat --abbrev-commit --abbrev=8 --pretty='format:%Cgreen*%Creset Commit (%G?): %Cblue%h%Creset (%Cred%H%Creset)%n    %CgreenAuthor:%Creset %an (%ae)%n    %CgreenDate:%Creset %ad%n    %CgreenSubject: %Creset%s%n%b' --show-signature

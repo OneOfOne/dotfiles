@@ -1,4 +1,7 @@
 {
 	"name": "omp-plugins",
-	"private": true
+	"private": true,
+	"dependencies": {
+		"omp.nvim": "^3.0.0"
+	}
 }

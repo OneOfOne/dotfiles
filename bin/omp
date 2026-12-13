@@ -1,0 +1,6 @@
+#!/bin/zsh
+if [[ "$(ps -p 1 -o comm=)" != "bwrap" ]]; then
+	bwrapper bun omp --session-dir "$PWD/.omp/sessions" -r "$@"
+else
+	bun omp --session-dir "$PWD/.omp/sessions" -r "$@"
+fi

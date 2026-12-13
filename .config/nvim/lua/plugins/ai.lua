@@ -1,14 +1,14 @@
 return {
-	{
-		'Davidyz/VectorCode',
-		version = '*',
-		enabled = false,
-		opts = {
-			async_backend = 'lsp',
-			exclude_this = true,
-			n_query = 5,
-		},
-	},
+	-- {
+	-- 	'Davidyz/VectorCode',
+	-- 	version = '*',
+	-- 	enabled = false,
+	-- 	opts = {
+	-- 		async_backend = 'lsp',
+	-- 		exclude_this = true,
+	-- 		n_query = 5,
+	-- 	},
+	-- },
 	{
 		'milanglacier/minuet-ai.nvim',
 		-- enabled = require('config.utils').is_local(),
@@ -87,32 +87,32 @@ return {
 					-- 		return base .. extra
 					-- 	end,
 					-- },
-					chat_input = {
-						-- template = '{{{repo_context}}}\n{{{language}}}\n{{{tab}}}\n{{{context_before_cursor}}} <cursorPosition>\n{{{context_after_cursor}}}',
-						template = '{{{repo_context}}}\n{{{language}}}\n{{{tab}}}\n<contextAfterCursor>{{{context_after_cursor}}}<contextBeforeCursor>{{{context_before_cursor}}}<cursorPosition>',
-						repo_context = function(_, _, _)
-							local has_vc, vectorcode_config = pcall(require, 'vectorcode.config')
-							if not has_vc then
-								return ''
-							end
-							local vectorcode_cacher = vectorcode_config.get_cacher_backend()
-							local prompt_message = ''
-							local cache_result = vectorcode_cacher.query_from_cache(0)
-							for _, file in ipairs(cache_result) do
-								prompt_message = prompt_message
-									.. '<file_separator>'
-									.. file.path
-									.. '\n'
-									.. file.document
-							end
-							-- Cap VectorCode context to ~8000 chars (~2000 tokens) so it doesn't overwhelm the 4B model
-							prompt_message = vim.fn.strcharpart(prompt_message, 0, 8000)
-							if prompt_message ~= '' then
-								return '<repo_context>\n' .. prompt_message .. '\n</repo_context>'
-							end
-							return ''
-						end,
-					},
+					-- chat_input = {
+					-- 	-- template = '{{{repo_context}}}\n{{{language}}}\n{{{tab}}}\n{{{context_before_cursor}}} <cursorPosition>\n{{{context_after_cursor}}}',
+					-- 	template = '{{{repo_context}}}\n{{{language}}}\n{{{tab}}}\n<contextAfterCursor>{{{context_after_cursor}}}<contextBeforeCursor>{{{context_before_cursor}}}<cursorPosition>',
+					-- 	repo_context = function(_, _, _)
+					-- 		local has_vc, vectorcode_config = pcall(require, 'vectorcode.config')
+					-- 		if not has_vc then
+					-- 			return ''
+					-- 		end
+					-- 		local vectorcode_cacher = vectorcode_config.get_cacher_backend()
+					-- 		local prompt_message = ''
+					-- 		local cache_result = vectorcode_cacher.query_from_cache(0)
+					-- 		for _, file in ipairs(cache_result) do
+					-- 			prompt_message = prompt_message
+					-- 				.. '<file_separator>'
+					-- 				.. file.path
+					-- 				.. '\n'
+					-- 				.. file.document
+					-- 		end
+					-- 		-- Cap VectorCode context to ~8000 chars (~2000 tokens) so it doesn't overwhelm the 4B model
+					-- 		prompt_message = vim.fn.strcharpart(prompt_message, 0, 8000)
+					-- 		if prompt_message ~= '' then
+					-- 			return '<repo_context>\n' .. prompt_message .. '\n</repo_context>'
+					-- 		end
+					-- 		return ''
+					-- 	end,
+					-- },
 					-- chat_input = {
 					-- 	template = '{{{repo_context}}}\n{{{language}}}\n{{{tab}}}\n<contextAfterCursor>{{{context_after_cursor}}}<contextBeforeCursor>{{{context_before_cursor}}}<cursorPosition>',
 					-- 	repo_context = function(_, _, _)
@@ -153,36 +153,6 @@ return {
 		},
 	},
 	{
-		'nickjvandyke/opencode.nvim',
-		-- Defaults to "main", supporting OpenCode v2.
-		-- Uncomment to pull the latest stable release, supporting OpenCode v1.
-		-- version = "*",
-		config = function()
-			---@type opencode.Opts
-			vim.g.opencode_opts = {
-				server = {
-					url = '127.0.0.1:49374',
-				},
-				-- Your configuration, if any; goto definition on the type for details
-			}
-
-			-- Recommended/example keymaps
-			vim.keymap.set({ 'n', 'x' }, '<C-a>', function()
-				require('opencode').ask('@this: ')
-			end, { desc = 'Ask OpenCode…' })
-			vim.keymap.set({ 'n', 'x' }, '<C-x>', function()
-				require('opencode').select()
-			end, { desc = 'Select OpenCode…' })
-
-			vim.keymap.set({ 'n', 'x' }, 'go', function()
-				return require('opencode').operator('@this')
-			end, { desc = 'Send range to OpenCode', expr = true })
-			vim.keymap.set({ 'n' }, 'goo', function()
-				return require('opencode').operator('@this') .. '_'
-			end, { desc = 'Send line to OpenCode', expr = true })
-		end,
-	},
-	{
 		'zbirenbaum/copilot.lua',
 		dependencies = {
 			'copilotlsp-nvim/copilot-lsp',
@@ -202,5 +172,24 @@ return {
 				},
 			},
 		},
+	},
+	{
+		'rauls-kjarners/omp.nvim',
+		event = 'VeryLazy',
+		keys = {
+			{
+				'<leader>omp',
+				function()
+					Snacks.terminal.toggle('omp', {
+						win = {
+							position = 'right',
+							width = 0.4,
+						},
+					})
+				end,
+				mode = { 'n' },
+			},
+		},
+		opts = {},
 	},
 }

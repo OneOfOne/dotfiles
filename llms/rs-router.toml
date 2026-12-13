@@ -20,11 +20,11 @@ default-model = "Qwen4-35B-A3B-Unbound"
 
 [Qwen4-35B-A3B-Unbound]
 ctx = 262144
-model = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/snapshots/9d7d7a9d4d913c358be99a4e760ad3e44bdc8c09/Q6_K/Qwen4-35B-A3B-Unbound-Q6_K-00001-of-00002.gguf"
+model = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-Unbound-Q6_K-00001-of-00002.gguf"
 ple = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-Unbound-engram-BF16.gguf_file"
+# chunk = "dynamic"
 # draft-model = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/dflash2-Qwen4-35B-A3B-BF16.gguf"
 # mtp = 0
 # lora = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-Unbound-Lucid-LoRA.gguf"
-# chunk = 2048
 top-k = 20
 top-p = 0.95

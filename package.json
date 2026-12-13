@@ -31,5 +31,8 @@
 		"@opencode/cli",
 		"bun",
 		"core-js"
-	]
+	],
+	"devDependencies": {
+		"@types/node": "^26.6.12"
+	}
 }
