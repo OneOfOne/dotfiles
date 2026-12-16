@@ -4,6 +4,7 @@ backend = "vulkan"
 gpu = true
 pin = true
 fast-cpu = true
+auto-unload = 600
 vram-margin = 1024
 
 
@@ -12,7 +13,6 @@ v = "q8"
 max-tokens = 65536
 ctx = 262144
 
-temp = 1
 repeat-penalty = 1.05
 dry-multiplier = 0.7
 
@@ -26,5 +26,6 @@ ple = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unb
 # draft-model = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/dflash2-Qwen4-35B-A3B-BF16.gguf"
 # mtp = 0
 # lora = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-Unbound-Lucid-LoRA.gguf"
+temp = 1
 top-k = 20
 top-p = 0.95

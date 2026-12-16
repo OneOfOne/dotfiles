@@ -148,9 +148,9 @@ export default function guardGitRepoFolders(pi: ExtensionAPI): void {
 		// 1. Check standard file/directory tool inputs
 		const pathKeys = ['path', 'file_path', 'filePath', 'directory', 'dir', 'target'];
 		for (const key of pathKeys) {
-			const val = input[key];
-			if (typeof val === 'string') {
-				const check = isPathAllowed(val, ctx.cwd);
+			const p = input[key];
+			if (typeof p === 'string') {
+				const check = isPathAllowed(p, ctx.cwd);
 				if (!check.allowed) return { block: true, reason: check.reason };
 			}
 		}
@@ -166,10 +166,10 @@ export default function guardGitRepoFolders(pi: ExtensionAPI): void {
 
 		// 2. Check bash commands
 		if (event.toolName === 'bash' && typeof input.command === 'string') {
-			const pathCandidates = filterPaths(input.command);
+			const paths = filterPaths(input.command);
 
-			for (const candidate of pathCandidates) {
-				const check = isPathAllowed(candidate, ctx.cwd);
+			for (const p of paths) {
+				const check = isPathAllowed(p, ctx.cwd);
 				if (!check.allowed) {
 					return { block: true, reason: check.reason };
 				}
@@ -177,10 +177,10 @@ export default function guardGitRepoFolders(pi: ExtensionAPI): void {
 		}
 
 		if (event.toolName === 'eval' && typeof input.code === 'string') {
-			const pathCandidates = filterPaths(input.code);
+			const paths = filterPaths(input.code);
 
-			for (const candidate of pathCandidates) {
-				const check = isPathAllowed(candidate, ctx.cwd);
+			for (const p of paths) {
+				const check = isPathAllowed(p, ctx.cwd);
 				if (!check.allowed) {
 					return { block: true, reason: check.reason };
 				}

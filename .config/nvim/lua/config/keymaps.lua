@@ -88,6 +88,7 @@ nmap('k', '5k', 'because 5k is better than 1k')
 nmap('j', '5j', 'because 5j is better than 1j')
 
 vmap('<cr>', '<esc>o', 'make enter insert a new line')
+nmap('<cr>', '<esc>o', 'make enter insert a new line')
 
 -- overrides
 nmap('<leader>yy', '_yg_', 'trim yank')
@@ -116,18 +117,22 @@ nmap('<leader>tw', function()
 	end)
 end, 'update tab size')
 
-vim.keymap.set('n', '<C-d>', function()
+nmap('<C-d>', function()
 	vim.wo.scrolloff = 999
 	vim.defer_fn(function()
 		vim.wo.scrolloff = 8
 	end, 500)
 	return '<c-d>'
-end, { expr = true })
+end, '', { expr = true })
 
-vim.keymap.set('n', '<C-u>', function()
+nmap('<C-u>', function()
 	vim.wo.scrolloff = 999
 	vim.defer_fn(function()
 		vim.wo.scrolloff = 8
 	end, 500)
 	return '<c-u>'
-end, { expr = true })
+end, '', { expr = true })
+
+nmap('<C-Q>', function()
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
+end, 'clear multicursor and search highlights')

@@ -20,8 +20,8 @@ export UV_USE_IO_URING=0
 # OMP
 export PI_CODING_AGENT_SESSION_DIR=./.omp/session
 
-path=($HOME/.dotfiles/node_modules/.bin $path)
-path=($GOBIN $HOME/.cargo/bin $path)
+path=($path $HOME/.dotfiles/node_modules/.bin)
+path=($path $GOBIN $HOME/.cargo/bin)
 
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f "$HOME/sdk/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/sdk/google-cloud-sdk/path.zsh.inc"; fi

@@ -21,7 +21,7 @@ add_env() {
 	local name value
 	if (($# == 1)); then
 		[[ "$1" == *=* ]] || {
-			echo "add_env: expected NAME=VALUE" >/dev/stderr
+			echo "add_env: expected NAME=VALUE, got $1" >/dev/stderr
 			return 1
 		}
 		name="${1%%=*}"
@@ -163,6 +163,13 @@ main() {
 		add_bind "$value"
 	done
 
+	local ENV="${ENV:-}"
+	if [[ "$ENV" == *,* ]]; then
+		ENV=("${(@s.,.)ENV}")
+	else
+		ENV=("${(@s.:.)ENV}")
+	fi
+
 	local -a ENV_VARS=(
 		"HOME=$HOME"
 		"USER=$USER"
@@ -176,9 +183,9 @@ main() {
 		"TMPDIR=/tmp"
 		"PWD=$TARGET"
 
-		"LANG=${LANG:-}"
+		"LANG=${LANG:-en_US.UTF-8}"
 
-		${(s.:.)ENV:-}
+		${ENV[@]}
 	)
 
 	local -a BLOCKED_PATHS_VARS=(
