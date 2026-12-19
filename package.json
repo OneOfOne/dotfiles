@@ -9,7 +9,6 @@
 		"@ast-grep/cli": "latest",
 		"@biomejs/biome": "latest",
 		"@oh-my-pi/pi-coding-agent": "latest",
-		"@opencode/cli": "latest",
 		"bash-language-server": "latest",
 		"bun": "latest",
 		"markdown-toc": "latest",

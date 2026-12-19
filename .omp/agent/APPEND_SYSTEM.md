@@ -1,2 +1,3 @@
 - When connecting to a server managed by docker is required, try connecting to the server directly first before trying to start docker
 - If not sure of something, ask to search the web for the latest documentation, start with the github for the project
+- Prefer to not use bunx if the package is under node_modules

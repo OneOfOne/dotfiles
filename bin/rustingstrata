@@ -6,7 +6,7 @@ pushd ~/code/RustingStrata
 # BASE=~/.cache/huggingface/hub/models--unsloth--Qwen3.8-Flash-Next-GGUF
 local BASE="$HOME/.cache/huggingface/hub"
 local MN="models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF"
-local M="$(find "$BASE/$MN/" -name '*01-*.gguf' -printf "%T+ %p\n" | sort | tail -n1 | cut -d ' ' -f 2)"
+local M="${M:-$(find "$BASE/$MN/" -name '*01-*.gguf' -printf "%T+ %p\n" | sort | tail -n1 | cut -d ' ' -f 2)}"
 #local PLE="$(find "$BASE/$MN" -name '*00002-of-00002.gguf' -printf "%T+ %p\n" | sort -n | sort | head -n1 | cut -d ' ' -f 2)"
 local PLE="$(find "$BASE/$MN" -name '*engram*.gguf_file' -printf "%T+ %p\n" | sort | head -n1 | cut -d ' ' -f 2)"
 local DM="$(find "$BASE/$MN" -name 'dflash*.gguf' -printf "%T+ %p\n" | sort | head -n1 | cut -d ' ' -f 2)"
@@ -20,8 +20,8 @@ if [[ "${1:-}" == "calibrate" ]]; then
 	shift
 
 	./target/release/rustingstrata calibrate --model $M --ple $PLE --ctx $CTX --backend vulkan --gpu \
-		--k f16 --v q8 --reps 4 \
-		--pp 128,256,512,8192 --chunk-values 2048,4096 --samples 64 \
+		--k q8 --v q8 --reps 4 \
+		--chunk-values 2048,4096 --samples 64 \
 		--pretty --task coding --minutes 60 $@
 	exit
 fi
@@ -37,7 +37,7 @@ if [[ "${1:-}" == "bench" ]]; then
 fi
 
 export RW_PATHS=".cache/huggingface:.cache/rusting_strata"
-export ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_MAP_EXPERTS=1"
+export ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_MAP_EXPERTS=1:STRATA_NEMO_GPU_MOE_MIN=32"
 # bwrapper ./target/release/rustingstrata serve --addr 0.0.0.0:10601 --auto-unload 600 \
 # 	--backend vulkan --gpu --cache-ram "$((16 * 1024))" --pin \
 # 	--max-tokens 65536 --ctx $CTX --kv q8 \

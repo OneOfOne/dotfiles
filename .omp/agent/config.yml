@@ -108,6 +108,7 @@ tools:
 composer:
     tokenRate: true
     predictions: false
+    shape: band
 compaction:
     experimentalContextManagement: true
     handoffSaveToDisk: true
@@ -143,7 +144,7 @@ magicKeywords:
 session:
     worktreeScope: directory
 bashInterceptor:
-    enabled: true
+    enabled: false
 shellMinimizer:
     sourceOutlineLevel: aggressive
 debug:
@@ -157,8 +158,18 @@ tui:
 display:
     shimmer: kitt
     subagentLivePreview: true
-    showTokenUsage: true
-    showTurnTime: true
+    usage:
+        items:
+            - turn.time
+            - turn.tokens
+            - turn.cost
+            - request.stamp
+            - request.input
+            - request.output
+            - request.cache
+            - request.ttft
+            - request.rate
+            - request.delta
 worktree:
     clone: false
 claudeResets:
@@ -171,8 +182,6 @@ followUpMode: one-at-a-time
 includeModelInPrompt: false
 inlineToolDescriptors: on
 includeWorkspaceTree: false
-provider:
-    appendOnlyContext: on
 launch:
     enabled: true
 skillful: false
@@ -182,3 +191,7 @@ features:
     unexpectedStopDetection: smart
 read:
     renderMarkdown: true
+symbolPreset: nerd
+theme:
+    dark: titanium
+modelPreset: claude

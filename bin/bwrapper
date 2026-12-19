@@ -2,9 +2,18 @@
 
 set -euo pipefail
 
+local -a pids=()
+
+cleanup() {
+	local running_jobs=("${(@f)$(jobs -p)}")
+	((${#running_jobs} > 0)) && kill $running_jobs 2>/dev/null
+}
+trap cleanup EXIT INT TERM
+
 typeset -ga CMD=(
 	bwrap
-	--unshare-all --share-net --new-session --die-with-parent
+	--unshare-user --unshare-ipc --unshare-uts --unshare-cgroup --share-net
+	--new-session --die-with-parent
 	--dev /dev --proc /proc
 	--tmpfs /tmp --tmpfs /run --tmpfs /dev/shm
 
@@ -13,7 +22,6 @@ typeset -ga CMD=(
 	--dev-bind-try /dev/tty /dev/tty
 
 	--uid "${UID:-$(id -u)}" --gid "${GID:-$(id -g)}"
-
 	--clearenv
 )
 
@@ -95,7 +103,18 @@ add_xdg() {
 	local XDG="$XDG_RUNTIME_DIR"
 
 	add_env XDG_RUNTIME_DIR "$XDG"
-	CMD+=(--perms 0700 --dir "$XDG")
+	CMD+=(
+		--perms 0700 --dir "$XDG"
+		--perms 0700 --dir /run/user/1000/systemd
+		--ro-bind /run/user/$UID/systemd/private /run/user/$UID/systemd/private
+	)
+
+	local DBUS_PROXY_PATH="$XDG/bus-proxy-$(date -Iseconds)"
+	xdg-dbus-proxy "$DBUS_SESSION_BUS_ADDRESS" "$DBUS_PROXY_PATH" --filter \
+		--call=org.freedesktop.systemd1=org.freedesktop.systemd1.Manager.StartTransientUnit@/org/freedesktop/systemd1 \
+		--call=org.freedesktop.systemd1=org.freedesktop.systemd1.Manager.GetUnit@/org/freedesktop/systemd1 &
+	pids+=($!)
+	sleep 1
 
 	if [[ -n "${DISPLAY:-}" ]]; then
 		add_env DISPLAY "$DISPLAY"
@@ -120,7 +139,7 @@ add_xdg() {
 		add_env WAYLAND_DISPLAY "$WAYLAND_DISPLAY"
 		add_env "DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG/bus"
 		add_bind "$XDG/$WAYLAND_DISPLAY"
-		add_bind "$XDG/bus"
+		add_bind "$DBUS_PROXY_PATH" "$XDG/bus"
 	fi
 
 	# PipeWire (native protocol; the manager socket is optional)
@@ -239,6 +258,7 @@ main() {
 		)
 		add_bind ".ssh/github_config" ".ssh/config"
 	fi
+
 	[[ -d "/opt/rocm" ]] && RO_PATHS_VARS+=("/opt/rocm")
 
 	[[ -e "$HOME/Pictures/nyc.jpg" ]] && RO_PATHS_VARS+=("Pictures/nyc.jpg")
@@ -264,8 +284,9 @@ main() {
 		".cache/uv"
 		".bun"
 
-		".tmux"
 		".omp"
+
+		".tmux"
 		".gradle"
 		".gnupg"
 
@@ -276,11 +297,6 @@ main() {
 	if ((${+commands[go]})); then
 		RW_PATHS_VARS+=("$(go env GOMODCACHE 2>/dev/null || true)" "go")
 		RO_PATHS_VARS+=("$(go env GOBIN 2>/dev/null || true)")
-	fi
-
-	if ((${+commands[opencode]})); then
-		RW_PATHS_VARS+=(".local/share/opencode" ".local/state/opencode")
-		RO_PATHS_VARS+=(".config/opencode")
 	fi
 
 	for value in "${ENV_VARS[@]}"; do

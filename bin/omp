@@ -1,8 +1,8 @@
 #!/bin/zsh
-EXE="$HOME/.dotfiles/node_modules/@oh-my-pi/pi-coding-agent/scripts/omp"
+EXE="$HOME/.dotfiles/node_modules/.bin/omp"
 
 if [[ "$(ps -p 1 -o comm=)" != "bwrap" ]]; then
-	bwrapper bun $EXE omp --session-dir "$PWD/.omp/sessions" "$@"
+	bwrapper $EXE"$@"
 else
-	bun $EXE --session-dir "$PWD/.omp/sessions" "$@"
+	bun $EXE "$@"
 fi

@@ -133,6 +133,6 @@ nmap('<C-u>', function()
 	return '<c-u>'
 end, '', { expr = true })
 
-nmap('<C-Q>', function()
-	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
-end, 'clear multicursor and search highlights')
+-- nmap('<C-Q>', function()
+-- 	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
+-- end, 'clear multicursor and search highlights')

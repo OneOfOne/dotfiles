@@ -426,7 +426,7 @@ decorationpolicy=none
 decorationpolicyrule=2
 size=2560,1440
 sizerule=2
-wmclass=\ssteam_app_default
+wmclass=pengvin pengvin-title
 wmclasscomplete=true
 wmclassmatch=1
 
@@ -729,6 +729,8 @@ position=0,0
 positionrule=2
 size=1280,720
 sizerule=2
+skiptaskbar=true
+skiptaskbarrule=2
 wmclass=discord-phoenix com.discord.libdiscord
 wmclasscomplete=true
 wmclassmatch=1

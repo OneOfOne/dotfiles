@@ -20,7 +20,7 @@ export default function myHook(omp: HookAPI): void {
 			}
 
 			// 3. Ask before deleting files (retained from prior setup)
-			if (/\b(rm|unlink|python|python3|uv|uvx|pip|pip3|node|npx|bun|bunx)\b/.test(cmd) && ctx.hasUI) {
+			if (/\b(rm|unlink|python|python3|uv|uvx|pip|pip3|npx|bunx)\b/.test(cmd) && ctx.hasUI) {
 				const allowed = await ctx.ui.confirm(
 					'Confirm command',
 					`The agent wants to execute command:\n"${cmd}"\n\nDo you want to allow this?`,
