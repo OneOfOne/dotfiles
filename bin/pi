@@ -1,0 +1,15 @@
+#!/bin/zsh
+set -euo pipefail
+
+local EXE="$HOME/.dotfiles/node_modules/.bin/pi"
+
+if [[ "$(ps -p 1 -o comm=)" != "bwrap" ]]; then
+	export ENV="PI_CODING_AGENT_DIR=$HOME/.config/pi:PI_CODING_AGENT_SESSION_DIR=./.pi/session:PI_OFFLINE=1"
+	export RW_PATHS="$HOME/.config/pi"
+	bwrapper $EXE $@
+else
+	export PI_CODING_AGENT_DIR="$HOME/.config/pi"
+	export PI_CODING_AGENT_SESSION_DIR="./.pi/session"
+	export PI_OFFLINE=1
+	$EXE $@
+fi

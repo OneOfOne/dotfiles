@@ -8,6 +8,7 @@
 	"dependencies": {
 		"@ast-grep/cli": "latest",
 		"@biomejs/biome": "latest",
+		"@earendil-works/pi-coding-agent": "latest",
 		"@oh-my-pi/pi-coding-agent": "latest",
 		"bash-language-server": "latest",
 		"bun": "latest",

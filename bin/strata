@@ -1,0 +1,5 @@
+#!/bin/zsh
+EXE="$HOME/.local/bin/strata"
+RW_PATH="$RW_PATH:$HOME/.local/shara/strata:$HOME/.local/state/strata:$HOME/.cache/strata:$HOME/.config/strata"
+export RW_PATH="$RW_PATH:$HOME/.cache/huggingface"
+bwrapper $EXE

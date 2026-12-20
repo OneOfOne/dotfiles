@@ -1,5 +1,7 @@
 #!/bin/zsh
-EXE="$HOME/.dotfiles/node_modules/.bin/omp"
+set -euo pipefail
+
+local EXE="$HOME/.dotfiles/node_modules/.bin/omp"
 
 if [[ "$(ps -p 1 -o comm=)" != "bwrap" ]]; then
 	bwrapper $EXE"$@"

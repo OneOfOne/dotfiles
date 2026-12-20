@@ -426,7 +426,7 @@ decorationpolicy=none
 decorationpolicyrule=2
 size=2560,1440
 sizerule=2
-wmclass=pengvin pengvin-title
+wmclass=steam_app_default
 wmclasscomplete=true
 wmclassmatch=1
 

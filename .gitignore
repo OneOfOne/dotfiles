@@ -14,3 +14,4 @@ tls/
 .config/lazygit/state.yml
 .gitconfig_private
 bin/start-*
+.pi

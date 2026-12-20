@@ -10,9 +10,12 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+local UID="${UID:-$(id -u)}"
+local GID="${GID:-$(id -g)}"
+
 typeset -ga CMD=(
-	bwrap
-	--unshare-user --unshare-ipc --unshare-uts --unshare-cgroup --share-net
+	bwrap --unshare-all --share-net
+	# --unshare-user --unshare-ipc --unshare-uts --unshare-cgroup --share-net
 	--new-session --die-with-parent
 	--dev /dev --proc /proc
 	--tmpfs /tmp --tmpfs /run --tmpfs /dev/shm
@@ -21,7 +24,7 @@ typeset -ga CMD=(
 	--dev-bind-try /dev/kfd /dev/kfd
 	--dev-bind-try /dev/tty /dev/tty
 
-	--uid "${UID:-$(id -u)}" --gid "${GID:-$(id -g)}"
+	--uid "$UID" --gid "$GID"
 	--clearenv
 )
 
@@ -105,7 +108,7 @@ add_xdg() {
 	add_env XDG_RUNTIME_DIR "$XDG"
 	CMD+=(
 		--perms 0700 --dir "$XDG"
-		--perms 0700 --dir /run/user/1000/systemd
+		--perms 0700 --dir /run/user/$UID/systemd
 		--ro-bind /run/user/$UID/systemd/private /run/user/$UID/systemd/private
 	)
 
@@ -172,9 +175,12 @@ main() {
 
 	TARGET="${TARGET:A}"
 
+	local FAKE_HOME=0
 	if [[ "$TARGET" == "$HOME" && "${ALLOW_HOME:-}" != "1" ]]; then
-		echo "RW access to home isn't allowed, use ALLOW_HOME=1" >/dev/stderr
-		exit 1
+		echo "RW access to home isn't allowed, using fake home" >/dev/stderr
+		FAKE_HOME=1
+		# Must come before any bind under $HOME so they mount on top of it.
+		CMD+=(--tmpfs "$HOME")
 	fi
 
 	# System directories (read-only by default).
@@ -293,6 +299,11 @@ main() {
 		".config/kde-openrc"
 		".config/pinentry-qtrc"
 	)
+
+	# The real home must not be bound rw when using the fake one.
+	if ((FAKE_HOME)); then
+		RW_PATHS_VARS=("${(@)RW_PATHS_VARS:#$TARGET}")
+	fi
 
 	if ((${+commands[go]})); then
 		RW_PATHS_VARS+=("$(go env GOMODCACHE 2>/dev/null || true)" "go")

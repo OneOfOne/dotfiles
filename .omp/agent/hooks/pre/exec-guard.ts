@@ -6,7 +6,7 @@ export default function myHook(omp: HookAPI): void {
 			const cmd = String(event.input.command ?? '');
 
 			// 1. Completely block sudo
-			if (/\b(sudo|chown|git\s+((push|reset|clean|reset))|find.*-delete.*)\b/.test(cmd)) {
+			if (/\b(sudo|chown|git\s+((push|reset|clean))|find.*-delete.*)\b/.test(cmd)) {
 				return {
 					block: true,
 					reason: `Execution of ${cmd} is strictly disabled.`,

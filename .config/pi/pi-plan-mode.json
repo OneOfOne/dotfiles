@@ -1,0 +1,22 @@
+{
+	"thinkingLevel": "xhigh",
+	"defaultPlanTools": [
+		"bash",
+		"find",
+		"grep",
+		"ls",
+		"powershell",
+		"read",
+		"web_search",
+		"lsp_references",
+		"lsp_definition",
+		"ask_user",
+		"ask_user_question",
+		"codemode",
+		"fetch_content",
+		"get_search_content",
+		"source_check"
+	],
+	"implementationPlanRetention": "clear-after-first-run",
+	"planPane": "floating"
+}

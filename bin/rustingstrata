@@ -19,8 +19,8 @@ git pull && cargo build --release
 if [[ "${1:-}" == "calibrate" ]]; then
 	shift
 
-	./target/release/rustingstrata calibrate --model $M --ple $PLE --ctx $CTX --backend vulkan --gpu \
-		--k q8 --v q8 --reps 4 \
+	./target/release/rustingstrata calibrate --model $M --ctx $CTX --backend vulkan --gpu \
+		--pp 128,256,8192 --k q8 --v q8 --reps 4 \
 		--chunk-values 2048,4096 --samples 64 \
 		--pretty --task coding --minutes 60 $@
 	exit
