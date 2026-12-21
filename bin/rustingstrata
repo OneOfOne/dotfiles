@@ -16,10 +16,14 @@ CTX="$((256 * 1024))"
 
 git pull && cargo build --release
 
+export RW_PATHS=".cache/huggingface:.cache/rusting_strata"
+local ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_MAP_EXPERTS=1:STRATA_DS_GPU_EXPERTS=6"
+export ENV="$ENV:STRATA_NEMO_GPU_MOE_MIN=32:STRATA_NEMO_FAST=1"
+
 if [[ "${1:-}" == "calibrate" ]]; then
 	shift
 
-	./target/release/rustingstrata calibrate --model $M --ctx $CTX --backend vulkan --gpu \
+	bwrapper ./target/release/rustingstrata calibrate --model $M --ctx $CTX --backend vulkan --gpu \
 		--pp 128,256,8192 --k q8 --v q8 --reps 4 \
 		--chunk-values 2048,4096 --samples 64 \
 		--pretty --task coding --minutes 60 $@
@@ -29,15 +33,13 @@ fi
 if [[ "${1:-}" == "bench" ]]; then
 	shift
 
-	./target/release/rustingstrata calibrate --model $M --ple $PLE --ctx $CTX --backend vulkan --gpu \
+	bwrapper ./target/release/rustingstrata calibrate --model $M --ple $PLE --ctx $CTX --backend vulkan --gpu \
 		--k f16 --v q8 --reps 4 \
 		--pp 4096,8192 --chunk-values 2048,4096 --samples 64 \
 		--pretty --task coding --minutes 60 $@
 	exit
 fi
 
-export RW_PATHS=".cache/huggingface:.cache/rusting_strata"
-export ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_MAP_EXPERTS=1:STRATA_NEMO_GPU_MOE_MIN=32"
 # bwrapper ./target/release/rustingstrata serve --addr 0.0.0.0:10601 --auto-unload 600 \
 # 	--backend vulkan --gpu --cache-ram "$((16 * 1024))" --pin \
 # 	--max-tokens 65536 --ctx $CTX --kv q8 \

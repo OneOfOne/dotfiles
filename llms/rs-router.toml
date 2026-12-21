@@ -1,12 +1,11 @@
 addr = "0.0.0.0:10601"
 
-backend = "vulkan"
+backend = "hip"
 gpu = true
 pin = true
 fast-cpu = true
 auto-unload = 600
 vram-margin = 1024
-
 
 k = "f16"
 v = "q8"
@@ -16,27 +15,33 @@ ctx = 262144
 repeat-penalty = 1.05
 dry-multiplier = 0.7
 
-default-model = "Qwen4-35B-A3B-Unbound"
-# default-model = "NemoChonk"
-
-[Qwen4-35B-A3B-Unbound]
-ctx = 262144
-model = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-Unbound-Q6_K-00001-of-00002.gguf"
-ple = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-Unbound-engram-BF16.gguf_file"
-# draft-model = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/dflash2-Qwen4-35B-A3B-BF16.gguf"
-# mtp = 0
-# lora = "/home/oneofone/.cache/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-Unbound-Lucid-LoRA.gguf"
 temp = 1
 top-k = 20
 top-p = 0.95
 
+# default-model = "Qwen4-35B-A3B-Unbound"
+# default-model = "NemoChonk"
+
+[Qwen4-35B-A3B-Unbound]
+model = "/games/cache-ooo/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-Unbound-Q6_K-00001-of-00002.gguf"
+ple = "/games/cache-ooo/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-Unbound-engram-BF16.gguf_file"
+# spec-type = "ngram-cache,ngram-mod"
+# lora = "/games/cache-ooo/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-pi-adapted-lora-F16.gguf"
+top-k = 20
+
+[Muse-Glimmer-1.5]
+ctx = 65536
+model = "unsloth/Muse-Glimmer-1.5-30B-GGUF:Q4_K_XL"
+# draft-model = "/games/cache-ooo/huggingface/hub/models--unsloth--Muse-Glimmer-1.5-30B-GGUF/snapshots/29b3d2c34632b7d5f2df1a915c00cba1657d00b2/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf"
+# spec-type = "ngram-cache,ngram-mod"
+top-k = 64
+
 [NemoChonk]
 ctx = 192144
-model = "/games/cache-ooo/huggingface/hub/models--AtomicChat--NemoChonk-Nano-95B-A7B-GGUF/snapshots/bba6846a4e3ac82f21905d03d70607fab2810fda/NemoChonk-Nano-95B-A7B-Preview-IQ2_XXS/NemoChonk-Nano-95B-A7B-Preview-IQ2_XXS.gguf"
-# model = "/home/oneofone/.cache/huggingface/hub/models--AtomicChat--NemoChonk-Nano-95B-A7B-GGUF/snapshots/bba6846a4e3ac82f21905d03d70607fab2810fda/NemoChonk-Nano-95B-A7B-Preview-Q4_K_M/NemoChonk-Nano-95B-A7B-Preview-Q4_K_M-00001-of-00002.gguf"
-chunk = 4096
-k = "q4"
-v = "q4"
-temp = 1
-top-k = 20
+model = "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-Q4_K_XL"
+# mtp-model = "/games/cache-ooo/huggingface/hub/models--unsloth--NemoChonk-Nano-95B-A7B-Preview-GGUF/snapshots/230bd63684ec5070de38c6feecec8ce2767de429/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf"
+# model = "/games/cache-ooo/huggingface/hub/models--AtomicChat--NemoChonk-Nano-95B-A7B-GGUF/snapshots/bba6846a4e3ac82f21905d03d70607fab2810fda/NemoChonk-Nano-95B-A7B-Preview-Q4_K_M/NemoChonk-Nano-95B-A7B-Preview-Q4_K_M-00001-of-00002.gguf"
+# mtp = 4
+k = "q8"
+# model = "/games/cache-ooo/huggingface/hub/models--AtomicChat--NemoChonk-Nano-95B-A7B-GGUF/snapshots/bba6846a4e3ac82f21905d03d70607fab2810fda/NemoChonk-Nano-95B-A7B-Preview-Q4_K_M/NemoChonk-Nano-95B-A7B-Preview-Q4_K_M-00001-of-00002.gguf"
 top-p = 1

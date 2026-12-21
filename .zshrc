@@ -85,3 +85,6 @@ autoload -U compinit && compinit
 if command -v fzf &>/dev/null; then
 	source <(fzf --zsh)
 fi
+
+# Added by Unsloth installer
+export PATH="$HOME/.local/bin:$PATH"
