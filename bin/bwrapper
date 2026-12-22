@@ -112,11 +112,6 @@ add_xdg() {
 		--ro-bind /run/user/$UID/systemd/private /run/user/$UID/systemd/private
 	)
 
-	local DBUS_PROXY_PATH="$XDG/bus-proxy-$(date -Iseconds)"
-	xdg-dbus-proxy "$DBUS_SESSION_BUS_ADDRESS" "$DBUS_PROXY_PATH" --filter \
-		--call=org.freedesktop.systemd1=org.freedesktop.systemd1.Manager.StartTransientUnit@/org/freedesktop/systemd1 \
-		--call=org.freedesktop.systemd1=org.freedesktop.systemd1.Manager.GetUnit@/org/freedesktop/systemd1 &
-	pids+=($!)
 	sleep 1
 
 	if [[ -n "${DISPLAY:-}" ]]; then
@@ -142,7 +137,7 @@ add_xdg() {
 		add_env WAYLAND_DISPLAY "$WAYLAND_DISPLAY"
 		add_env "DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG/bus"
 		add_bind "$XDG/$WAYLAND_DISPLAY"
-		add_bind "$DBUS_PROXY_PATH" "$XDG/bus"
+		add_bind "$XDG/bus"
 	fi
 
 	# PipeWire (native protocol; the manager socket is optional)
@@ -210,6 +205,9 @@ main() {
 
 		"LANG=${LANG:-en_US.UTF-8}"
 
+		PI_CODING_AGENT_DIR="$HOME/.config/pi"
+		PI_CODING_AGENT_SESSION_DIR="./.pi/session"
+
 		${ENV[@]}
 	)
 
@@ -226,6 +224,7 @@ main() {
 		${(s.:.)${RO_PATHS:-}}
 		${(s.:.)${PATH:-}}
 
+		"/etc/machine-id"
 		"/etc/resolv.conf"
 
 		"/etc/ld.so.cache"
@@ -291,6 +290,7 @@ main() {
 		".bun"
 
 		".omp"
+		".config/pi"
 
 		".tmux"
 		".gradle"

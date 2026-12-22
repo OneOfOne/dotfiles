@@ -8,7 +8,7 @@ local BASE="$HOME/.cache/huggingface/hub"
 local MN="models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF"
 local M="${M:-$(find "$BASE/$MN/" -name '*01-*.gguf' -printf "%T+ %p\n" | sort | tail -n1 | cut -d ' ' -f 2)}"
 #local PLE="$(find "$BASE/$MN" -name '*00002-of-00002.gguf' -printf "%T+ %p\n" | sort -n | sort | head -n1 | cut -d ' ' -f 2)"
-local PLE="$(find "$BASE/$MN" -name '*engram*.gguf_file' -printf "%T+ %p\n" | sort | head -n1 | cut -d ' ' -f 2)"
+local PLE="${PLE:-$(find "$BASE/$MN" -name '*engram*.gguf_file' -printf "%T+ %p\n" | sort | head -n1 | cut -d ' ' -f 2)}"
 local DM="$(find "$BASE/$MN" -name 'dflash*.gguf' -printf "%T+ %p\n" | sort | head -n1 | cut -d ' ' -f 2)"
 local -a SPEC_TYPES=("--spec-type" "suffix,ngram-cache,ngram-k4v")
 
@@ -17,14 +17,14 @@ CTX="$((256 * 1024))"
 git pull && cargo build --release
 
 export RW_PATHS=".cache/huggingface:.cache/rusting_strata"
-local ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_MAP_EXPERTS=1:STRATA_DS_GPU_EXPERTS=6"
+local ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_MAP_EXPERTS=1:STRATA_PLE_TILE=1024"
 export ENV="$ENV:STRATA_NEMO_GPU_MOE_MIN=32:STRATA_NEMO_FAST=1"
 
 if [[ "${1:-}" == "calibrate" ]]; then
 	shift
 
-	bwrapper ./target/release/rustingstrata calibrate --model $M --ctx $CTX --backend vulkan --gpu \
-		--pp 128,256,8192 --k q8 --v q8 --reps 4 \
+	./target/release/rustingstrata calibrate --model $M --ctx $CTX --ple $PLE --backend vulkan --gpu \
+		--pp 128,256,512,8192 --k f16 --v q8 --reps 5 \
 		--chunk-values 2048,4096 --samples 64 \
 		--pretty --task coding --minutes 60 $@
 	exit

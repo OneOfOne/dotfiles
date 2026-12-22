@@ -3,13 +3,16 @@ set -euo pipefail
 
 local EXE="$HOME/.dotfiles/node_modules/.bin/pi"
 
+local SESSION_ID="$(find .pi/session -type f -printf '%T@ %p\n' 2>/dev/null | sort | tail -1 | sed -e 's/.*Z_//;s/\.jsonl//')"
+local ARGS=""
+[[ -n "$SESSION_ID" && "${1:-}" != "-r" ]] && ARGS="--session-id $SESSION_ID"
+
 if [[ "$(ps -p 1 -o comm=)" != "bwrap" ]]; then
-	export ENV="PI_CODING_AGENT_DIR=$HOME/.config/pi:PI_CODING_AGENT_SESSION_DIR=./.pi/session:PI_OFFLINE=1"
-	export RW_PATHS="$HOME/.config/pi"
-	bwrapper $EXE $@
+	bwrapper $EXE ${=ARGS} $@
 else
 	export PI_CODING_AGENT_DIR="$HOME/.config/pi"
 	export PI_CODING_AGENT_SESSION_DIR="./.pi/session"
 	export PI_OFFLINE=1
-	$EXE $@
+	$EXE ${=ARGS} $@
+
 fi

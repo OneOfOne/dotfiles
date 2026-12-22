@@ -1,5 +1,6 @@
 {
 	"$schema": "https://biomejs.dev/schemas/latest/schema.json",
+	"root": true,
 	"formatter": {
 		"enabled": true,
 		"formatWithErrors": true,
@@ -19,13 +20,9 @@
 		},
 		"globals": ["__DEV__"]
 	},
-	"overrides": [
-		{
-			"includes": ["**/*.md"],
-			"formatter": { "enabled": false }
-		}
-	],
-	"files": {},
+	"markdown": {
+		"analyzeEmbeds": true
+	},
 	"assist": {
 		"enabled": true,
 		"actions": {
