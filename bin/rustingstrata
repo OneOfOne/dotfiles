@@ -14,16 +14,16 @@ local -a SPEC_TYPES=("--spec-type" "suffix,ngram-cache,ngram-k4v")
 
 CTX="$((256 * 1024))"
 
-git pull && cargo build --release
+git pull && cargo build --profile fast-release
 
 export RW_PATHS=".cache/huggingface:.cache/rusting_strata"
-local ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_MAP_EXPERTS=1:STRATA_PLE_TILE=1024"
+local ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_DIRECT_ROWS=0:STRATA_MAP_EXPERTS=1:STRATA_PLE_TILE=1024"
 export ENV="$ENV:STRATA_NEMO_GPU_MOE_MIN=32:STRATA_NEMO_FAST=1"
 
 if [[ "${1:-}" == "calibrate" ]]; then
 	shift
 
-	./target/release/rustingstrata calibrate --model $M --ctx $CTX --ple $PLE --backend vulkan --gpu \
+	./target/fast-release/rustingstrata calibrate --model $M --ctx $CTX --ple $PLE --backend vulkan --gpu \
 		--pp 128,256,512,8192 --k f16 --v q8 --reps 5 \
 		--chunk-values 2048,4096 --samples 64 \
 		--pretty --task coding --minutes 60 $@
@@ -33,7 +33,7 @@ fi
 if [[ "${1:-}" == "bench" ]]; then
 	shift
 
-	bwrapper ./target/release/rustingstrata calibrate --model $M --ple $PLE --ctx $CTX --backend vulkan --gpu \
+	bwrapper ./target/fast-release/rustingstrata calibrate --model $M --ple $PLE --ctx $CTX --backend vulkan --gpu \
 		--k f16 --v q8 --reps 4 \
 		--pp 4096,8192 --chunk-values 2048,4096 --samples 64 \
 		--pretty --task coding --minutes 60 $@
@@ -47,5 +47,5 @@ fi
 # 	--mmproj none --model $M --ple $PLE $@
 #--temp 1 --think-temp 0.85 --answer-temp 0.75 --top-k 20 --top-p 0.95 \
 
-bwrapper ./target/release/rustingstrata serve --router ~/.dotfiles/llms/rs-router.toml "$@"
+bwrapper ./target/fast-release/rustingstrata serve --api-key 1234 --router ~/.dotfiles/llms/rs-router.toml "$@"
 popd

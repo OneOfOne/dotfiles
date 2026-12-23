@@ -1,6 +1,6 @@
 {
 	"$schema": "https://pi.dev/schemas/settings.schema.json",
-	"lastChangelogVersion": "1.10.0",
+	"lastChangelogVersion": "1.11.0",
 	"autocompleteMaxVisible": 5,
 	"defaultThinkingLevel": "high",
 	"hideThinkingBlock": false,
@@ -13,32 +13,27 @@
 	"treeFilterMode": "default",
 	"collapseChangelog": false,
 	"defaultProvider": "RS",
-	"defaultModel": "Qwen4-35B-A3B-Unbound",
+	"defaultModel": "Qwen4-35B-A3B",
 	"packages": [
 		"git:github.com/nicobailon/pi-web-access",
 		"git:github.com/tianrendong/pi-chrome",
 		"npm:pi-open-tui",
 		"npm:@juicesharp/rpiv-ask-user-question",
 		"npm:@juicesharp/rpiv-todo",
-		"npm:@narumitw/pi-plan-mode"
+		"npm:@narumitw/pi-plan-mode",
+		"git:github.com/jayzeng/pi-memory"
 	],
-	"extensionChangelogVersions": {
-		"{\"source\":\"git:github.com/nicobailon/pi-web-access\",\"scope\":\"user\"}": "0.49.0",
-		"{\"source\":\"git:github.com/tianrendong/pi-chrome\",\"scope\":\"user\"}": "0.15.58",
-		"{\"source\":\"npm:@gagansd/pi-ask\",\"scope\":\"user\"}": "0.2.0",
-		"{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.67.0",
-		"{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.10",
-		"{\"source\":\"git:github.com/edlsh/pi-ask-user\",\"scope\":\"user\"}": "0.17.2",
-		"{\"source\":\"git:github.com/pungggi/pi-context-engine\",\"scope\":\"user\"}": "0.16.0",
-		"{\"source\":\"git:github.com/OneOfOne/pi-context-engine\",\"scope\":\"user\"}": "0.16.0"
-	},
-	"showHardwareCursor": false,
+	"showHardwareCursor": true,
 	"quietStartup": true,
 	"notices": {
 		"compactionCosts": true,
 		"reasoningDrops": true
 	},
-	"modelThinkingLevels": {
-		"RS/Qwen4-35B-A3B-Unbound": "high"
+	"extensionChangelogVersions": {
+		"{\"source\":\"git:github.com/nicobailon/pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+		"{\"source\":\"git:github.com/tianrendong/pi-chrome\",\"scope\":\"user\"}": "0.15.58",
+		"{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.5.1",
+		"{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.68.0",
+		"{\"source\":\"git:github.com/jayzeng/pi-memory\",\"scope\":\"user\"}": "0.4.2"
 	}
 }

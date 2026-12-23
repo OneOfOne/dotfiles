@@ -10,6 +10,7 @@
 		"@biomejs/biome": "latest",
 		"@earendil-works/pi-coding-agent": "latest",
 		"@oh-my-pi/pi-coding-agent": "latest",
+		"@tobilu/qmd": "https://github.com/tobi/qmd",
 		"bash-language-server": "latest",
 		"bun": "latest",
 		"markdown-toc": "latest",

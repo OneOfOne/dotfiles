@@ -1,0 +1,7 @@
+#!/bin/zsh
+#!/bin/zsh
+set -euo pipefail
+
+pushd ~/code/Pyroclast
+bwrapper ./target/fast-release/pyroclast serve --model muse-int4 --ctx 262144 --port 10603
+popd

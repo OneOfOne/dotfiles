@@ -291,6 +291,7 @@ main() {
 
 		".omp"
 		".config/pi"
+		".pi"
 
 		".tmux"
 		".gradle"

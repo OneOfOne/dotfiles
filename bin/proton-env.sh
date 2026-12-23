@@ -27,6 +27,8 @@ local -a ENV=(
 	# LSFGVK_PROFILE=Default
 	PROTON_HUD=0
 
+	MAKO_PROFILE=Default
+
 	# PROTON_LOG=1
 	# WINEDEBUG=+timestamp,+rawinput,+dinput,+key
 	# PROTON_DISABLE_HIDRAW=0x3297/0x1969
@@ -42,7 +44,18 @@ for e in "$(env | grep -i steam)"; do
 	ENV+=("$e")
 done
 
-local RO_PATHS="${RO_PATHS:-}:/etc/machine-id"
-local RW_PATHS="${RW_PATHS:-}:$HOME/.local/share/proton:$HOME/.local/share/umu:$HOME/.config/MangoHud:$HOME/.steam:/games/Steam"
-exec env RW_PATHS="$RW_PATHS" RO_PATHS="$RO_PATHS" ENV="${(j.,.)ENV}" bwrapper mangohud "$@"
+local -a RW_PATHS=(
+	${(s.:.)${RW_PATHS:-}}
+	$HOME/.local/share/proton
+	$HOME/.local/share/umu
+	$HOME/.config/MangoHud
+	$HOME/.steam
+
+	$HOME/.cache/mako-render
+	$HOME/.config/mako-render
+	$HOME/.cache/MAKO
+)
+
+exec env RW_PATHS="${(j,:,)RW_PATHS}" ENV="${(j.,.)ENV}" bwrapper mako-launch $@
+
 # exec gamescope -W 2560 -H 1440 -w 2560 -h 1440 --force-grab-cursor --mangoapp --adaptive-sync -- "$@"

@@ -37,11 +37,11 @@
 		"cost": false
 	},
 	"thinkingPeek": {
-		"lines": 1
+		"lines": 2
 	},
 	"toolView": {
-		"mode": "native",
-		"extensionTools": false,
+		"mode": "compact",
+		"extensionTools": true,
 		"exclude": []
 	}
 }

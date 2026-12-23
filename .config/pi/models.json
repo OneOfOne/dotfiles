@@ -2,13 +2,36 @@
 	"$schema": "https://pi.dev/schemas/models.schema.json",
 	"providers": {
 		"RS": {
-			"baseUrl": "http://127.0.0.1:10601/v1",
+			"baseUrl": "http://192.168.0.69:10601/v1",
 			"api": "openai-completions",
-			"apiKey": "local",
+			"apiKey": "1234",
 			"models": [
 				{
-					"id": "Qwen4-35B-A3B-Unbound",
-					"name": "Qwen4-35B-A3B-Unbound",
+					"id": "Qwen4-35B-A3B",
+					"name": "Qwen4-35B-A3B",
+					"reasoning": true,
+					"input": ["text"],
+					"contextWindow": 262144,
+					"maxTokens": 65536,
+					"thinkingLevelMap": {
+						"off": "none",
+						"low": "low",
+						"high": "high",
+						"medium": "high",
+						"xhigh": "xhigh",
+						"max": "xhigh"
+					}
+				}
+			]
+		},
+		"Pyro": {
+			"baseUrl": "http://127.0.0.1:10603/v1",
+			"api": "openai-completions",
+			"apiKey": "1234",
+			"models": [
+				{
+					"id": "Muse-Glimmer-1.5-30B-INT4-Q4_K",
+					"name": "Muse-Glimmer-1.5-30B-INT4-Q4_K",
 					"reasoning": true,
 					"input": ["text"],
 					"contextWindow": 262144,
@@ -19,8 +42,7 @@
 						"high": "high",
 						"xhigh": "xhigh",
 						"max": null
-					},
-					"cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+					}
 				}
 			]
 		}
