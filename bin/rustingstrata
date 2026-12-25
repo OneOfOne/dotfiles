@@ -8,37 +8,27 @@ pushd ~/code/RustingStrata
 BASE=~/.cache/huggingface/hub/models--unsloth--Qwen3.8-Flash-Next-GGUF
 local BASE="$HOME/.cache/huggingface/hub"
 local MN="models--bartowski--Agent-Venus-35BA3B-GGUF"
-local M="${M:-$(find "$BASE/$MN/snapshots" -name '*.gguf' -printf "%T+ %p\n" | sort | tail -n1 | cut -d ' ' -f 2)}"
-local DM="${DM:-$(find "$BASE/$MN/" -name 'mtp*.gguf' -printf "%T+ %p\n" | sort | tail -n1 | cut -d ' ' -f 2)}"
+local M="${M:-$(find "$BASE/$MN/snapshots" -name '*Q6*.gguf' -printf "%T+ %p\n" | sort | tail -n1 | cut -d ' ' -f 2)}"
+local DM="${DM:-$(find "$BASE/$MN/" -name 'dflash*.gguf' -printf "%T+ %p\n" | sort | tail -n1 | cut -d ' ' -f 2)}"
 # #local PLE="$(find "$BASE/$MN" -name '*00002-of-00002.gguf' -printf "%T+ %p\n" | sort -n | sort | head -n1 | cut -d ' ' -f 2)"
 local PLE="${PLE:-$(find "$BASE/$MN" -name '*engram*.gguf_file' -printf "%T+ %p\n" | sort | head -n1 | cut -d ' ' -f 2)}"
 # local DM="$(find "$BASE/$MN" -name 'dflash*.gguf' -printf "%T+ %p\n" | sort | head -n1 | cut -d ' ' -f 2)"
 # local -a SPEC_TYPES=("--spec-type" "suffix,ngram-cache,ngram-k4v")
 
-CTX="$((256 * 1024))"
+CTX="$((32 * 1024))"
 
 git pull && cargo build --profile fast-release
 
 export RW_PATHS=".cache/huggingface:.cache/rusting_strata"
-# local ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_DIRECT_ROWS=0:STRATA_MAP_EXPERTS=1:STRATA_PLE_TILE=1024"
+local ENV="STRATA_PRELOAD_PLE=1:STRATA_PRELOAD=1:STRATA_DIRECT_ROWS=0:STRATA_MAP_EXPERTS=1"
 # export ENV="$ENV:STRATA_NEMO_GPU_MOE_MIN=32:STRATA_NEMO_FAST=1"
 
 if [[ "${1:-}" == "calibrate" ]]; then
 	shift
 
-	./target/fast-release/rustingstrata calibrate --model $M --mtp-model $DM --ple $PLE --ctx $CTX --backend vulkan --gpu \
-		--pp 128,8192 --k f16 --v q8 \
-		--chunk-values 512,1024,2048,4096 --samples 64 \
-		--pretty --task coding --minutes 60 $@
-	exit
-fi
-
-if [[ "${1:-}" == "bench" ]]; then
-	shift
-
-	bwrapper ./target/fast-release/rustingstrata calibrate --model $M --ple $PLE --ctx $CTX --backend vulkan --gpu \
-		--k f16 --v q8 --reps 4 \
-		--pp 4096,8192 --chunk-values 2048,4096 --samples 64 \
+	bwrapper ./target/fast-release/rustingstrata calibrate --model $M --ctx $CTX --backend vulkan --gpu \
+		--pp 63,127,255,8192 --k f16 --v f16 --pin \
+		--chunk-values 1024,2048,4096 --samples 64 \
 		--pretty --task coding --minutes 60 $@
 	exit
 fi

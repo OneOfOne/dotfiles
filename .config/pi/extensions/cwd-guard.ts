@@ -2,6 +2,7 @@
  * CWD Guard Extension
  *
  * Blocks agent `bash` calls that use `cd`/`pushd`/`popd` or name a path outside the CWD.
+ * Absolute paths inside the CWD are first rewritten to relative ones (`<cwd>/a` -> `a`).
  *
  * This is a static check against mistakes, not a sandbox: paths built at runtime
  * (inside scripts, `python -c`, heredocs fed to a shell) aren't seen.
@@ -43,6 +44,16 @@ function isOutside(text: string, cwd: string): boolean {
 	if (target === root || target.startsWith(root + sep)) return false;
 	// Skip lookalikes such as `sed '/foo/d'`: their top-level directory doesn't exist.
 	return existsSync(`/${path.split(sep)[1]}`);
+}
+
+/** Cut the CWD out of absolute paths: `<cwd>/a` -> `a`, bare `<cwd>` -> `.`. */
+export function relativize(command: string, cwd: string): string {
+	const root = cwd.replace(/\/+$/, '');
+	if (!root) return command;
+	const escaped = root.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	// Whole path prefixes only: not `/x<cwd>/a`, `<cwd>-old` or `<cwd>2`.
+	const start = `(?<![\\w.\\-/])${escaped}`;
+	return command.replace(new RegExp(`${start}/+(?=[^\\s'"\`;&|()<>])`, 'g'), '').replace(new RegExp(`${start}/*(?![\\w.\\-])`, 'g'), '.');
 }
 
 interface Word {
@@ -143,6 +154,7 @@ export function check(command: string, cwd: string): string | undefined {
 export default function cwdGuard(pi: ExtensionAPI): void {
 	pi.on('tool_call', (event, ctx) => {
 		if (!isToolCallEventType('bash', event)) return;
+		event.input.command = relativize(event.input.command, ctx.cwd);
 		const reason = check(event.input.command, ctx.cwd);
 		if (reason) return { block: true, reason };
 	});

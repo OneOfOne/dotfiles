@@ -50,7 +50,7 @@ add_env() {
 typeset -gA BOUND=()
 
 add_bind() {
-	local bind_type="--ro-bind"
+	local bind_type="--ro-bind-try"
 
 	if [[ "$1" == "-rw" ]]; then
 		bind_type="--bind"

@@ -3,18 +3,21 @@ set -euo pipefail
 
 local EXE="$HOME/.dotfiles/node_modules/.bin/pi"
 
-local SESSION_ID="$(find .pi/session -type f -printf '%T@ %p\n' 2>/dev/null | sort | tail -1 | sed -e 's/.*Z_//;s/\.jsonl//')"
-local ARGS=""
-[[ -n "$SESSION_ID" && "${1:-}" == "" ]] && ARGS="--session-id $SESSION_ID"
+if [[ "${1:-}" == "up" ]]; then
+	shift
+	$EXE update --extensions
+	exit
+fi
+
+local ARGS="${@:---continue}"
 
 export PI_CODING_AGENT_DIR="$HOME/.config/pi"
 
 if [[ "$(ps -p 1 -o comm=)" != "bwrap" ]]; then
-	# bwrapper $EXE update --extensions
-	ENV="PI_MEMORY_DIR=$PI_CODING_AGENT_DIR/memory:XDG_CONFIG_HOME=$PI_CODING_AGENT_DIR" bwrapper $EXE ${=ARGS} $@
+	ENV="PI_MEMORY_DIR=.pi/memory:PI_CODING_AGENT_SESSION_DIR=.pi/sessions:XDG_CONFIG_HOME=$PI_CODING_AGENT_DIR" bwrapper $EXE ${=ARGS}
 else
-	export PI_MEMORY_DIR="$PI_CODING_AGENT_DIR/memory"
+	export PI_MEMORY_DIR=".pi/memory"
+	export PI_CODING_AGENT_SESSION_DIR=".pi/sessions"
 	export XDG_CONFIG_HOME="$PI_CODING_AGENT_DIR"
-	# $EXE update --extensions
-	$EXE ${=ARGS} $@
+	$EXE ${=ARGS}
 fi

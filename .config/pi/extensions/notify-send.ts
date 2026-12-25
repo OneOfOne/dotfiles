@@ -26,7 +26,7 @@ function notify(summary: string, body: string): void {
 		// `--` so a body starting with `-` isn't parsed as an option.
 		const child = spawn(
 			'notify-send',
-			['-a', 'pi', '-h', 'string:sound-name:message-new-instant', '-t', '10000', '--', summary, body],
+			['-a', 'pi', '-h', 'string:sound-name:dialog-warning', '-t', '10000', '-i', 'dialog-information', '--', summary, body],
 			{
 				detached: true,
 				stdio: 'ignore',

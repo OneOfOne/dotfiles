@@ -5,17 +5,18 @@
 		"read",
 		"ask_user_question",
 		"codemode",
-		"memory_read",
-		"memory_search",
-		"subagent",
 		"todo",
 		"tool_search",
 		"vcc_recall",
 		"web_fetch",
-		"web_search"
+		"web_search",
+		"find",
+		"grep",
+		"ls",
+		"ast"
 	],
 	"implementationPlanRetention": "clear-on-start",
 	"planPane": "off",
 	"defaultImplementationThinkingLevel": "high",
-	"rememberInteractionMode": false
+	"rememberInteractionMode": true
 }
