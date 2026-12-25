@@ -1,4 +1,8 @@
 auth.json
 models-store.json
 pi-web-access/last-seen-version.json
+pi-subagents/last-seen-version.json
 session/
+memory/
+missions/
+qmd/

@@ -7,10 +7,11 @@ fast-cpu = true
 auto-unload = 600
 vram-margin = 1024
 
-k = "f16"
-v = "q8"
-max-tokens = 65536
 ctx = 262144
+cache-ram = 32768
+max-tokens = 65536
+k = "f16"
+v = "f16"
 
 repeat-penalty = 1.05
 dry-multiplier = 0.7
@@ -19,35 +20,19 @@ temp = 1
 top-k = 20
 top-p = 0.95
 
+spec-type = "ngram-mod"
+
 # default-model = "Qwen4-35B-A3B-Unbound"
 # default-model = "NemoChonk"
 
 [Qwen4-35B-A3B]
-# model = "nokeepai/Qwen4-35B-A3B-Unbound-GGUF:Q6_K"
-model = "/games/cache-ooo/huggingface/hub/models--ukisai--Swift-Qwen4-35B-A3B-GGUF/snapshots/13978aa0c053a7fc10fd10b8e68daf6bb4627f10/Q6_K_XL/Swift-Qwen4-35B-A3B-Q6_K_XL-00001-of-00002.gguf"
-# model = "/games/cache-ooo/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-Unbound-Q6_K-00001-of-00002.gguf"
-ple = "/games/cache-ooo/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-Unbound-engram-BF16.gguf_file"
-spec-type = "ngram-cache,ngram-mod"
-# lora = "/games/cache-ooo/huggingface/hub/models--nokeepai--Qwen4-35B-A3B-Unbound-GGUF/Qwen4-35B-A3B-pi-adapted-lora-F16.gguf"
-# short = 257
-# chunk = 2048
-# mtp = 4
-top-k = 20
+model = "bartowski/Agent-Venus-35BA3B-GGUF:Q6_K"
+mtp-model = "/games/cache-ooo/huggingface/hub/models--bartowski--Agent-Venus-35BA3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf"
+ple = "/games/cache-ooo/huggingface/hub/models--bartowski--Agent-Venus-35BA3B-GGUF/Qwen4-35B-A3B-engram-BF16.gguf_file"
 
-[Muse-Glimmer-1.5]
-ctx = 65536
-model = "unsloth/Muse-Glimmer-1.5-30B-GGUF:Q4_K_XL"
-# draft-model = "/games/cache-ooo/huggingface/hub/models--unsloth--Muse-Glimmer-1.5-30B-GGUF/snapshots/29b3d2c34632b7d5f2df1a915c00cba1657d00b2/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf"
-k = "q8"
-# spec-type = "ngram-cache,ngram-mod"
-top-k = 64
-
-[NemoChonk]
-ctx = 192144
-model = "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-Q4_K_XL"
-# mtp-model = "/games/cache-ooo/huggingface/hub/models--unsloth--NemoChonk-Nano-95B-A7B-Preview-GGUF/snapshots/230bd63684ec5070de38c6feecec8ce2767de429/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf"
-# model = "/games/cache-ooo/huggingface/hub/models--AtomicChat--NemoChonk-Nano-95B-A7B-GGUF/snapshots/bba6846a4e3ac82f21905d03d70607fab2810fda/NemoChonk-Nano-95B-A7B-Preview-Q4_K_M/NemoChonk-Nano-95B-A7B-Preview-Q4_K_M-00001-of-00002.gguf"
-# mtp = 4
-k = "q8"
-# model = "/games/cache-ooo/huggingface/hub/models--AtomicChat--NemoChonk-Nano-95B-A7B-GGUF/snapshots/bba6846a4e3ac82f21905d03d70607fab2810fda/NemoChonk-Nano-95B-A7B-Preview-Q4_K_M/NemoChonk-Nano-95B-A7B-Preview-Q4_K_M-00001-of-00002.gguf"
-top-p = 1
+# [Muse-Glimmer-1.5]
+# ctx = 65536
+# model = "unsloth/Muse-Glimmer-1.5-30B-GGUF:Q4_K_XL"
+# k = "q8"
+# # spec-type = "ngram-cache,ngram-mod"
+# top-k = 64

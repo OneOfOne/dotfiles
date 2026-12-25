@@ -12,28 +12,26 @@
 	"doubleEscapeAction": "none",
 	"treeFilterMode": "default",
 	"collapseChangelog": false,
-	"defaultProvider": "RS",
-	"defaultModel": "Qwen4-35B-A3B",
+	"defaultProvider": "LCPP",
+	"defaultModel": "Muse-Glimmer-1.5",
 	"packages": [
-		"git:github.com/nicobailon/pi-web-access",
 		"git:github.com/tianrendong/pi-chrome",
 		"npm:pi-open-tui",
 		"npm:@juicesharp/rpiv-ask-user-question",
 		"npm:@juicesharp/rpiv-todo",
 		"npm:@narumitw/pi-plan-mode",
-		"git:github.com/jayzeng/pi-memory"
+		"git:github.com/jayzeng/pi-memory",
+		"https://github.com/sting8k/pi-vcc",
+		"npm:@juicesharp/rpiv-web-tools",
+		"git:github.com/nicobailon/pi-subagents"
 	],
 	"showHardwareCursor": true,
 	"quietStartup": true,
+	"compaction": {
+		"enabled": false
+	},
 	"notices": {
 		"compactionCosts": true,
 		"reasoningDrops": true
-	},
-	"extensionChangelogVersions": {
-		"{\"source\":\"git:github.com/nicobailon/pi-web-access\",\"scope\":\"user\"}": "0.49.0",
-		"{\"source\":\"git:github.com/tianrendong/pi-chrome\",\"scope\":\"user\"}": "0.15.58",
-		"{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.5.1",
-		"{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.68.0",
-		"{\"source\":\"git:github.com/jayzeng/pi-memory\",\"scope\":\"user\"}": "0.4.2"
 	}
 }

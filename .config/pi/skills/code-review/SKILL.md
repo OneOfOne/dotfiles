@@ -9,6 +9,8 @@ description: Review a branch diff or simplify existing code. Use when asked to r
 ## Core Mindset
 
 - Inspect the branch diff against its base branch (e.g., `git diff main...HEAD` plus any uncommitted changes) and focus strictly on those changes and their immediate impact.
+- Do a full review of all the changes and check for any bugs, security issues, or maintainability problems. Don't just skim for obvious issues.
+- After implementing a fix, simplification, or improvement, re-run the formatter, linter and tests to ensure the code is clean and adheres to project standards.
 
 ## Simplify Code
 

@@ -1,0 +1,9 @@
+{
+	"overrideDefaultCompaction": true,
+	"summarizeBranches": true,
+	"smartKeepTail": true,
+	"debug": false,
+	"skipForProviders": [],
+	"skipCustomTypes": [],
+	"trackCommands": []
+}

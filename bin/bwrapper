@@ -14,8 +14,8 @@ local UID="${UID:-$(id -u)}"
 local GID="${GID:-$(id -g)}"
 
 typeset -ga CMD=(
-	bwrap --unshare-all --share-net
-	# --unshare-user --unshare-ipc --unshare-uts --unshare-cgroup --share-net
+	bwrap #--unshare-all --share-net
+	--unshare-user --unshare-ipc --unshare-uts --unshare-cgroup --share-net
 	--new-session --die-with-parent
 	--dev /dev --proc /proc
 	--tmpfs /tmp --tmpfs /run --tmpfs /dev/shm
@@ -248,7 +248,6 @@ main() {
 		".local/share/fonts"
 
 		".rustup"
-		".cargo"
 		"Pictures/nyc.jpg"
 		".dotfiles"
 		".gitconfig"
@@ -288,10 +287,10 @@ main() {
 		".local/share/uv/tools"
 		".cache/uv"
 		".bun"
+		".cargo"
 
 		".omp"
 		".config/pi"
-		".pi"
 
 		".tmux"
 		".gradle"
