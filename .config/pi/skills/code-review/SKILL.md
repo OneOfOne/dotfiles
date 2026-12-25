@@ -1,45 +1,62 @@
 ---
-
 name: code-review
-description: Review a branch diff or simplify existing code. Use when asked to review changes, a branch, a PR, or to simplify code.
+description: Review a branch diff or simplify existing code, fixing what it finds. Use when asked to review changes, a branch, a PR, or to simplify code.
 ---
 
-# Code Review and Simplification Guidelines
+# Code Review and Simplification
 
-## Core Mindset
+## 1. Scope
 
-- Inspect the branch diff against its base branch (e.g., `git diff main...HEAD` plus any uncommitted changes) and focus strictly on those changes and their immediate impact.
-- Do a full review of all the changes and check for any bugs, security issues, or maintainability problems. Don't just skim for obvious issues.
-- After implementing a fix, simplification, or improvement, re-run the formatter, linter and tests to ensure the code is clean and adheres to project standards.
+A base or commit range named by the user wins. Otherwise:
 
-## Simplify Code
+- **Review (default):** all branch changes.
+  1. Base: `git rev-parse --abbrev-ref origin/HEAD`; if that fails, `origin/main` or `origin/master`, then local `main` or `master`.
+  2. `git merge-base HEAD <base>`, then `git diff <sha>` for committed and uncommitted changes.
+  3. `git ls-files --others --exclude-standard :/` for new files, which `git diff` omits.
+- **PR:** `gh pr view` and `gh pr diff`. Never check it out.
+- **Simplify:** the files or functions the user named, changed or not. With no target, use the branch changes.
 
-- Prefer simple, readable code over complex or heavily optimized code, unless performance is critical.
-- When asked to simplify code, focus on removing unnecessary complexity, redundant logic, and improving readability without changing the functionality.
+If there is nothing to review, say so and stop.
 
-## Review Priorities (In Order)
+## 2. Review
 
-1. **Correctness & Edge Cases:** Flag logic bugs, unhandled null/empty states, off-by-one errors, broken error handling, and concurrency or race conditions.
-2. **Security & Data Safety:** Flag hardcoded secrets, API keys, debug bypasses, missing auth checks, unvalidated inputs, and injection or data-leak risks.
-3. **Side Effects & Contracts:** Identify breaking changes to public APIs, schemas, or shared state, as well as unintentional performance bottlenecks (e.g., N+1 queries, memory leaks).
-4. **Branch Hygiene:** Flag leftover debug logs (`console.log`, `print`), commented-out code, and `TODO` hacks.
-5. **Maintainability & Tests:** Flag overly complex logic that should be simplified, and note if new behavior or bug fixes lack test coverage.
+- For large diffs, start with `--stat`. Skip lockfiles, generated and vendored files.
+- Read every changed hunk (or the whole named target) with its surrounding code.
+- Check callers of changed exports, signatures and schemas.
+- Run the project's linter (without auto-fix), type check and tests.
+- Report only what you verified in the code. If you can't verify it, make it a Question.
 
-## What to Ignore
+Check, in this order:
 
-- Formatting, whitespace, and style preferences covered by automated linters/formatters.
-- Pre-existing issues in untouched files unless the branch changes make them worse or break them.
-- Minor naming nitpicks unless a name actively misleads the reader about what the code does.
-- "Clever" one-liners that sacrifice readability just to save lines of code.
+1. **Correctness:** logic bugs, null/empty states, off-by-one errors, error handling, races.
+2. **Security and data safety:** secrets, debug bypasses, missing auth or input validation, injection, data leaks.
+3. **Contracts and performance:** breaking changes to APIs, schemas or shared state; N+1 queries, memory leaks.
+4. **Leftovers:** debug output (not intentional logging), commented-out code, `TODO` hacks.
+5. **Simplicity and tests:** dead or duplicate code, reimplemented helpers or stdlib, needless abstraction or defensive checks, clever one-liners that hurt readability, new behavior without tests.
 
-## Output Format
+Ignore formatting and style that linters handle, naming nitpicks (unless a name misleads), and pre-existing issues the changes don't make worse. Existing complexity in a named simplification target is in scope.
 
-- **If the branch is clean:** Reply briefly confirming it is ready to push and note any assumptions made.
-- **If issues exist:** Group findings by severity:
-    - **Blocker:** Bugs, security flaws, leftover secrets/debug code, or breaking changes that must be fixed before pushing.
-    - **Simplify:** Concrete ways to cut unnecessary complexity, flatten nesting, or delete redundant code while keeping behavior identical.
-    - **Suggestion:** Concrete improvements to clarity, performance, or resilience.
-    - **Question:** Ambiguities where intent needs clarification.
-- Reference exact file paths and line numbers for every finding.
-- Include a short, copy-pasteable code snippet for every proposed fix or simplification.
-- Be direct and concise. Skip introductory fluff, praise, and summarizing what the branch changes do.
+## 3. Fix
+
+Classify each finding:
+
+- **Blocker:** bugs, security flaws, leftovers, breaking changes.
+- **Simplify:** less complexity with identical behavior.
+- **Suggestion:** optional clarity, performance, resilience or test improvement.
+- **Question:** intent is unclear.
+
+Rules:
+
+- Apply Blocker and Simplify fixes without asking. Don't apply Suggestions or Questions.
+- If a fix needs a product or API decision, make it a Question.
+- Don't edit if the user asked for a report only, the code isn't checked out (PR), or edits aren't allowed (plan mode).
+- For a committed secret, remove it and tell the user to rotate it. Don't rewrite history.
+- After editing, run the formatter, linter and tests, and fix what your edits broke.
+
+## 4. Report
+
+- If clean, say in one line that it is ready to push, plus any assumptions.
+- Otherwise group findings as Blocker, Simplify, Suggestion, Question, and mark applied ones **(fixed)**.
+- For each: `path:line` in the current file and one sentence. Add a short snippet for fixes you did not apply.
+- End with the checks you ran and their results.
+- No intro, praise or summary of what the branch does.
